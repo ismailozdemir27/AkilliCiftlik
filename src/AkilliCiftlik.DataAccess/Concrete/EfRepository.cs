@@ -10,7 +10,7 @@ namespace AkilliCiftlik.DataAccess.Concrete;
 /// IRepository'nin Entity Framework Core ile gerçekleştirimi.
 /// Her işlem kısa ömürlü bir DbContext ile yapılır (WinForms'ta önerilen yaklaşım).
 /// </summary>
-public class EfRepository<T> : IRepository<T> where T : BaseEntity
+public class EfRepository<T> : IRepository<T> where T : BaseEntity, new()
 {
     protected virtual CiftlikDbContext BaglamOlustur() => new();
 
@@ -43,16 +43,21 @@ public class EfRepository<T> : IRepository<T> where T : BaseEntity
     public virtual void Ekle(T varlik)
     {
         using var db = BaglamOlustur();
-        // Yalnızca ana kayıt eklenir; ilişkili nesneler (ör. Irk) yeniden eklenmeye çalışılmaz.
-        db.Entry(varlik).State = EntityState.Added;
+        // Yalnızca skaler alanlar kopyalanır; ilişkili nesneler (ör. Irk) yeniden eklenmeye çalışılmaz.
+        var giris = db.Set<T>().Add(new T());
+        giris.CurrentValues.SetValues(varlik);
         db.SaveChanges();
+        varlik.Id = giris.Entity.Id;
+        varlik.OlusturmaTarihi = giris.Entity.OlusturmaTarihi;
     }
 
     public virtual void Guncelle(T varlik)
     {
         using var db = BaglamOlustur();
-        db.Entry(varlik).State = EntityState.Modified;
-        db.Entry(varlik).Property(x => x.OlusturmaTarihi).IsModified = false;
+        var mevcut = db.Set<T>().Find(varlik.Id)
+            ?? throw new InvalidOperationException("Güncellenecek kayıt bulunamadı. Başka bir kullanıcı silmiş olabilir.");
+        db.Entry(mevcut).CurrentValues.SetValues(varlik);
+        db.Entry(mevcut).Property(x => x.OlusturmaTarihi).IsModified = false;
         db.SaveChanges();
     }
 

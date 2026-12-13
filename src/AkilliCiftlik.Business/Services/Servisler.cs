@@ -1,0 +1,136 @@
+using AkilliCiftlik.Business.Exceptions;
+using AkilliCiftlik.Business.Validation;
+using AkilliCiftlik.DataAccess.Concrete;
+using AkilliCiftlik.Entities.Concrete;
+using AkilliCiftlik.Entities.Enums;
+
+namespace AkilliCiftlik.Business.Services;
+
+public class CiftlikServisi() : ServisBase<Ciftlik>(new CiftlikDogrulayici())
+{
+    protected override void SilmedenOnce(int id)
+    {
+        if (new EfRepository<Hayvan>().VarMi(h => h.CiftlikId == id))
+            throw new IsKuraliException("Bu çiftliğe kayıtlı hayvanlar var. Önce hayvanları başka çiftliğe taşıyın veya silin.");
+    }
+}
+
+public class TurServisi
+{
+    private readonly EfRepository<Tur> _turler = new();
+    private readonly EfRepository<Irk> _irklar = new();
+
+    public List<Tur> TurleriListele() => _turler.Listele();
+    public List<Irk> IrklariListele() => _irklar.Listele(dahilEt: x => x.Tur);
+}
+
+public class HayvanServisi() : ServisBase<Hayvan>(new HayvanDogrulayici())
+{
+    public override List<Hayvan> Listele() => Repo.Listele(null, x => x.Irk!.Tur, x => x.Ciftlik);
+
+    public override Hayvan? Getir(int id) => Repo.Getir(id, x => x.Irk!.Tur, x => x.Ciftlik);
+
+    public List<Hayvan> AktifHayvanlar() =>
+        Repo.Listele(x => x.Durum == HayvanDurumu.Aktif || x.Durum == HayvanDurumu.Satista, x => x.Irk!.Tur, x => x.Ciftlik);
+
+    protected override void EklemedenOnce(Hayvan h) => KupeBenzersizMi(h);
+
+    protected override void GuncellemedenOnce(Hayvan h) => KupeBenzersizMi(h);
+
+    protected override void SilmedenOnce(int id)
+    {
+        if (new EfRepository<Ilan>().VarMi(i => i.HayvanId == id))
+            throw new IsKuraliException("Bu hayvanın pazar ilanı var. Satış geçmişi korunmak için silinemez; durumunu 'Satıldı' veya 'Öldü' yapabilirsiniz.");
+    }
+
+    private void KupeBenzersizMi(Hayvan h)
+    {
+        if (Repo.VarMi(x => x.KupeNo == h.KupeNo && x.Id != h.Id))
+            throw new IsKuraliException($"'{h.KupeNo}' küpe numaralı başka bir hayvan zaten kayıtlı.");
+    }
+}
+
+public class SaglikKaydiServisi() : ServisBase<SaglikKaydi>(new SaglikKaydiDogrulayici())
+{
+    public override List<SaglikKaydi> Listele() => Repo.Listele(null, x => x.Hayvan);
+
+    public List<SaglikKaydi> HayvaninKayitlari(int hayvanId) => Repo.Listele(x => x.HayvanId == hayvanId);
+}
+
+public class SutKaydiServisi() : ServisBase<SutKaydi>(new SutKaydiDogrulayici())
+{
+    public override List<SutKaydi> Listele() => Repo.Listele(null, x => x.Hayvan);
+
+    public List<SutKaydi> HayvaninKayitlari(int hayvanId) =>
+        Repo.Listele(x => x.HayvanId == hayvanId).OrderBy(x => x.Tarih).ToList();
+
+    protected override void EklemedenOnce(SutKaydi s)
+    {
+        if (Repo.VarMi(x => x.HayvanId == s.HayvanId && x.Tarih == s.Tarih))
+            throw new IsKuraliException("Bu hayvan için bu tarihte zaten süt kaydı var.");
+    }
+}
+
+public class MusteriServisi() : ServisBase<Musteri>(new MusteriDogrulayici())
+{
+    protected override void SilmedenOnce(int id)
+    {
+        if (new EfRepository<Satis>().VarMi(s => s.MusteriId == id))
+            throw new IsKuraliException("Bu müşterinin satış kaydı olduğu için silinemez.");
+    }
+}
+
+public class IlanServisi() : ServisBase<Ilan>(new IlanDogrulayici())
+{
+    public override List<Ilan> Listele() => Repo.Listele(null, x => x.Hayvan!.Irk!.Tur, x => x.Hayvan!.Ciftlik);
+
+    public List<Ilan> AktifIlanlar() => Repo.Listele(x => x.Durum == IlanDurumu.Aktif, x => x.Hayvan!.Irk!.Tur);
+
+    protected override void EklemedenOnce(Ilan ilan)
+    {
+        if (Repo.VarMi(x => x.HayvanId == ilan.HayvanId && x.Durum == IlanDurumu.Aktif))
+            throw new IsKuraliException("Bu hayvanın zaten aktif bir ilanı var.");
+        HayvanDurumunuDegistir(ilan.HayvanId, HayvanDurumu.Satista);
+    }
+
+    protected override void SilmedenOnce(int id)
+    {
+        if (new EfRepository<Satis>().VarMi(s => s.IlanId == id))
+            throw new IsKuraliException("Satışı gerçekleşmiş ilan silinemez.");
+        var ilan = Repo.Getir(id);
+        if (ilan is not null)
+            HayvanDurumunuDegistir(ilan.HayvanId, HayvanDurumu.Aktif);
+    }
+
+    internal static void HayvanDurumunuDegistir(int hayvanId, HayvanDurumu durum)
+    {
+        var repo = new EfRepository<Hayvan>();
+        var hayvan = repo.Getir(hayvanId);
+        if (hayvan is null) return;
+        hayvan.Durum = durum;
+        repo.Guncelle(hayvan);
+    }
+}
+
+public class SatisServisi() : ServisBase<Satis>(new SatisDogrulayici())
+{
+    public override List<Satis> Listele() => Repo.Listele(null, x => x.Ilan!.Hayvan, x => x.Musteri);
+
+    /// <summary>Satış eklenince ilan "Satıldı", hayvan "Satıldı" durumuna geçer.</summary>
+    protected override void EklemedenOnce(Satis s)
+    {
+        var ilanRepo = new EfRepository<Ilan>();
+        var ilan = ilanRepo.Getir(s.IlanId) ?? throw new IsKuraliException("İlan bulunamadı.");
+        if (ilan.Durum != IlanDurumu.Aktif)
+            throw new IsKuraliException("Yalnızca aktif ilanlar satılabilir.");
+
+        ilan.Durum = IlanDurumu.Satildi;
+        ilanRepo.Guncelle(ilan);
+        IlanServisi.HayvanDurumunuDegistir(ilan.HayvanId, HayvanDurumu.Satildi);
+    }
+
+    protected override void SilmedenOnce(int id)
+    {
+        throw new IsKuraliException("Tamamlanmış satışlar silinemez (muhasebe kaydı).");
+    }
+}

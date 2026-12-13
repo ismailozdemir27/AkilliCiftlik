@@ -6,7 +6,7 @@ namespace AkilliCiftlik.DataAccess.Abstract;
 /// <summary>
 /// Generic repository arayüzü. T yalnızca BaseEntity'den türeyen sınıflar olabilir (generic kısıt).
 /// </summary>
-public interface IRepository<T> where T : BaseEntity
+public interface IRepository<T> where T : BaseEntity, new()
 {
     List<T> Listele(Expression<Func<T, bool>>? filtre = null, params Expression<Func<T, object?>>[] dahilEt);
     T? Getir(int id, params Expression<Func<T, object?>>[] dahilEt);
