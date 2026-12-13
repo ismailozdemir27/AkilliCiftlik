@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ForceDesignerDpiUnaware>true</ForceDesignerDpiUnaware>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DevExpress.Win.Design" Version="26.1.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AkilliCiftlik.Entities\AkilliCiftlik.Entities.csproj" />
+    <ProjectReference Include="..\AkilliCiftlik.Business\AkilliCiftlik.Business.csproj" />
+    <ProjectReference Include="..\AkilliCiftlik.DataAccess\AkilliCiftlik.DataAccess.csproj" />
+  </ItemGroup>
+
+</Project>
