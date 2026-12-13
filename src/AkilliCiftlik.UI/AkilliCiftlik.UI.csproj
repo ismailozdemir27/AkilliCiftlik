@@ -20,4 +20,9 @@
     <ProjectReference Include="..\AkilliCiftlik.DataAccess\AkilliCiftlik.DataAccess.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="appsettings.json;appsettings.Local.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="appsettings.example.json" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
 </Project>

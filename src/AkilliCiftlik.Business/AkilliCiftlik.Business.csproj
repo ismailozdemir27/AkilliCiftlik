@@ -5,10 +5,6 @@
     <ProjectReference Include="..\AkilliCiftlik.DataAccess\AkilliCiftlik.DataAccess.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.*" />
-  </ItemGroup>
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

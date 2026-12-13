@@ -486,3 +486,7 @@ appsettings.Local.json
 **/appsettings.Local.json
 *.local.json
 .env
+src/AkilliCiftlik.UI/appsettings.json
+*.db
+*.db-shm
+*.db-wal
