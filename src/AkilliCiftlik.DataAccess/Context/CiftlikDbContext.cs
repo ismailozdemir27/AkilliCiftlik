@@ -33,6 +33,7 @@ public class CiftlikDbContext : DbContext
         // Configurations klasöründeki tüm IEntityTypeConfiguration sınıflarını uygular.
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(CiftlikDbContext).Assembly);
         TohumVeri.Ekle(modelBuilder);
+        TohumVeriEk.Ekle(modelBuilder);
     }
 
     /// <summary>Çok biçimlilik (override): kayıt/güncelleme tarihlerini otomatik doldurur.</summary>
