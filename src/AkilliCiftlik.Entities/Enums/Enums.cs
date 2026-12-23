@@ -1,45 +1,49 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace AkilliCiftlik.Entities.Enums;
+
+// [Display(Name = ...)] arayüzde gösterilecek Türkçe metni belirtir.
 
 public enum HayvanKategorisi
 {
-    Buyukbas = 1,
-    Kucukbas = 2,
-    Kanatli = 3
+    [Display(Name = "Büyükbaş")] Buyukbas = 1,
+    [Display(Name = "Küçükbaş")] Kucukbas = 2,
+    [Display(Name = "Kanatlı")] Kanatli = 3
 }
 
 public enum Cinsiyet
 {
-    Disi = 1,
-    Erkek = 2
+    [Display(Name = "Dişi")] Disi = 1,
+    [Display(Name = "Erkek")] Erkek = 2
 }
 
 public enum HayvanDurumu
 {
-    Aktif = 1,
-    Satista = 2,
-    Satildi = 3,
-    Oldu = 4
+    [Display(Name = "Aktif")] Aktif = 1,
+    [Display(Name = "Satışta")] Satista = 2,
+    [Display(Name = "Satıldı")] Satildi = 3,
+    [Display(Name = "Öldü")] Oldu = 4
 }
 
 public enum SaglikIslemTuru
 {
-    Asi = 1,
-    Tedavi = 2,
-    Muayene = 3,
-    Ameliyat = 4
+    [Display(Name = "Aşı")] Asi = 1,
+    [Display(Name = "Tedavi")] Tedavi = 2,
+    [Display(Name = "Muayene")] Muayene = 3,
+    [Display(Name = "Ameliyat")] Ameliyat = 4
 }
 
 public enum IlanDurumu
 {
-    Aktif = 1,
-    Satildi = 2,
-    IptalEdildi = 3
+    [Display(Name = "Aktif")] Aktif = 1,
+    [Display(Name = "Satıldı")] Satildi = 2,
+    [Display(Name = "İptal Edildi")] IptalEdildi = 3
 }
 
 public enum OdemeTuru
 {
-    Nakit = 1,
-    Havale = 2,
-    KrediKarti = 3,
-    Vadeli = 4
+    [Display(Name = "Nakit")] Nakit = 1,
+    [Display(Name = "Havale / EFT")] Havale = 2,
+    [Display(Name = "Kredi Kartı")] KrediKarti = 3,
+    [Display(Name = "Vadeli")] Vadeli = 4
 }

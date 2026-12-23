@@ -84,21 +84,47 @@ public class IlanServisi() : ServisBase<Ilan>(new IlanDogrulayici())
 {
     public override List<Ilan> Listele() => Repo.Listele(null, x => x.Hayvan!.Irk!.Tur, x => x.Hayvan!.Ciftlik);
 
+    public override Ilan? Getir(int id) => Repo.Getir(id, x => x.Hayvan!.Irk!.Tur);
+
     public List<Ilan> AktifIlanlar() => Repo.Listele(x => x.Durum == IlanDurumu.Aktif, x => x.Hayvan!.Irk!.Tur);
+
+    /// <summary>İlan verilebilecek hayvanlar: aktif durumda olup başka aktif ilanı olmayanlar.</summary>
+    public List<Hayvan> IlanVerilebilecekHayvanlar() =>
+        new EfRepository<Hayvan>().Listele(h => h.Durum == HayvanDurumu.Aktif, h => h.Irk!.Tur);
 
     protected override void EklemedenOnce(Ilan ilan)
     {
+        if (ilan.Durum != IlanDurumu.Aktif)
+            throw new IsKuraliException("Yeni ilan yalnızca 'Aktif' durumda oluşturulabilir.");
         if (Repo.VarMi(x => x.HayvanId == ilan.HayvanId && x.Durum == IlanDurumu.Aktif))
             throw new IsKuraliException("Bu hayvanın zaten aktif bir ilanı var.");
-        HayvanDurumunuDegistir(ilan.HayvanId, HayvanDurumu.Satista);
+        var hayvan = new EfRepository<Hayvan>().Getir(ilan.HayvanId);
+        if (hayvan is null || hayvan.Durum is HayvanDurumu.Satildi or HayvanDurumu.Oldu)
+            throw new IsKuraliException("Satılmış veya ölmüş bir hayvan için ilan verilemez.");
     }
+
+    protected override void EklendiktenSonra(Ilan ilan) => HayvanDurumunuDegistir(ilan.HayvanId, HayvanDurumu.Satista);
+
+    protected override void GuncellemedenOnce(Ilan ilan)
+    {
+        var eski = Repo.Getir(ilan.Id) ?? throw new IsKuraliException("İlan bulunamadı.");
+        if (eski.HayvanId != ilan.HayvanId)
+            throw new IsKuraliException("Mevcut bir ilanın hayvanı değiştirilemez. Yeni ilan oluşturun.");
+        if (eski.Durum == IlanDurumu.Satildi)
+            throw new IsKuraliException("Satışı tamamlanmış ilan değiştirilemez.");
+        if (ilan.Durum == IlanDurumu.Satildi)
+            throw new IsKuraliException("İlan 'Satıldı' durumuna yalnızca Satış ekranından getirilebilir.");
+    }
+
+    protected override void GuncellendiktenSonra(Ilan ilan) =>
+        HayvanDurumunuDegistir(ilan.HayvanId, ilan.Durum == IlanDurumu.Aktif ? HayvanDurumu.Satista : HayvanDurumu.Aktif);
 
     protected override void SilmedenOnce(int id)
     {
         if (new EfRepository<Satis>().VarMi(s => s.IlanId == id))
             throw new IsKuraliException("Satışı gerçekleşmiş ilan silinemez.");
         var ilan = Repo.Getir(id);
-        if (ilan is not null)
+        if (ilan is { Durum: IlanDurumu.Aktif })
             HayvanDurumunuDegistir(ilan.HayvanId, HayvanDurumu.Aktif);
     }
 
@@ -106,7 +132,7 @@ public class IlanServisi() : ServisBase<Ilan>(new IlanDogrulayici())
     {
         var repo = new EfRepository<Hayvan>();
         var hayvan = repo.Getir(hayvanId);
-        if (hayvan is null) return;
+        if (hayvan is null || hayvan.Durum == durum) return;
         hayvan.Durum = durum;
         repo.Guncelle(hayvan);
     }
@@ -114,23 +140,32 @@ public class IlanServisi() : ServisBase<Ilan>(new IlanDogrulayici())
 
 public class SatisServisi() : ServisBase<Satis>(new SatisDogrulayici())
 {
-    public override List<Satis> Listele() => Repo.Listele(null, x => x.Ilan!.Hayvan, x => x.Musteri);
+    public override List<Satis> Listele() => Repo.Listele(null, x => x.Ilan!.Hayvan!.Irk, x => x.Musteri);
 
-    /// <summary>Satış eklenince ilan "Satıldı", hayvan "Satıldı" durumuna geçer.</summary>
     protected override void EklemedenOnce(Satis s)
     {
-        var ilanRepo = new EfRepository<Ilan>();
-        var ilan = ilanRepo.Getir(s.IlanId) ?? throw new IsKuraliException("İlan bulunamadı.");
+        var ilan = new EfRepository<Ilan>().Getir(s.IlanId) ?? throw new IsKuraliException("İlan bulunamadı.");
         if (ilan.Durum != IlanDurumu.Aktif)
             throw new IsKuraliException("Yalnızca aktif ilanlar satılabilir.");
+    }
 
+    /// <summary>Satış kaydedilince ilan ve hayvan "Satıldı" durumuna geçer.</summary>
+    protected override void EklendiktenSonra(Satis s)
+    {
+        var ilanRepo = new EfRepository<Ilan>();
+        var ilan = ilanRepo.Getir(s.IlanId)!;
         ilan.Durum = IlanDurumu.Satildi;
         ilanRepo.Guncelle(ilan);
         IlanServisi.HayvanDurumunuDegistir(ilan.HayvanId, HayvanDurumu.Satildi);
     }
 
-    protected override void SilmedenOnce(int id)
+    protected override void GuncellemedenOnce(Satis s)
     {
-        throw new IsKuraliException("Tamamlanmış satışlar silinemez (muhasebe kaydı).");
+        var eski = Repo.Getir(s.Id) ?? throw new IsKuraliException("Satış bulunamadı.");
+        if (eski.IlanId != s.IlanId)
+            throw new IsKuraliException("Satışın ilanı değiştirilemez.");
     }
+
+    protected override void SilmedenOnce(int id) =>
+        throw new IsKuraliException("Tamamlanmış satışlar silinemez (muhasebe kaydı).");
 }

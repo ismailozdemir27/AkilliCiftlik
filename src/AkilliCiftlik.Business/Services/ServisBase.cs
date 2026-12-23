@@ -40,11 +40,13 @@ public abstract class ServisBase<T> : IServis<T> where T : BaseEntity, new()
         {
             EklemedenOnce(varlik);
             Repo.Ekle(varlik);
+            EklendiktenSonra(varlik);
         }
         else
         {
             GuncellemedenOnce(varlik);
             Repo.Guncelle(varlik);
+            GuncellendiktenSonra(varlik);
         }
     }
 
@@ -54,7 +56,11 @@ public abstract class ServisBase<T> : IServis<T> where T : BaseEntity, new()
         Repo.Sil(id);
     }
 
+    // Kontroller "önce" kancalarında yapılır (hata fırlatıp kaydı engelleyebilir),
+    // diğer tablolara yansıyan değişiklikler kayıt başarılı olduktan sonra "sonra" kancalarında yapılır.
     protected virtual void EklemedenOnce(T varlik) { }
+    protected virtual void EklendiktenSonra(T varlik) { }
     protected virtual void GuncellemedenOnce(T varlik) { }
+    protected virtual void GuncellendiktenSonra(T varlik) { }
     protected virtual void SilmedenOnce(int id) { }
 }
