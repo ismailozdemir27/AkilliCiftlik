@@ -115,7 +115,7 @@ public class OllamaServisi : HttpYapayZekaServisi
         {
             Content = JsonContent.Create(new { model = Model, messages = tumMesajlar, stream = false,
                 // Yerel model yavaş çalıştığı için yanıt uzunluğu sınırlanır.
-                options = new { temperature = 0.3, num_predict = 350 } })
+                options = new { temperature = 0.2, num_predict = 350, num_ctx = 6144 } })
         };
     }
 
