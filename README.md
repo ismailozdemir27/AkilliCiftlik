@@ -28,9 +28,10 @@ Sağlayıcı olarak **Google Gemini** (ücretsiz API anahtarı) ya da yerel **Ol
 
 ## Kullanılan teknolojiler
 - C# / .NET 10, Windows Forms, Visual Studio 2026
-- DevExpress WinForms 26.1: Ribbon, GridControl, LayoutControl, ChartControl, editörler, yazdırma
+- DevExpress WinForms 26.1: AccordionControl (menü), GridControl, LayoutControl, ChartControl, editörler, yazdırma
 - Entity Framework Core 10 + SQLite (Code-First, migration)
 - Google Gemini REST API / Ollama (HttpClient)
+- Menü ikonları: Google Material Icons (Apache 2.0)
 
 ## Mimari (katmanlı yapı)
 ```
@@ -47,7 +48,7 @@ AkilliCiftlik.UI          → DevExpress formları (ListeFormuBase / DuzenleForm
 | Arayüz (interface) | `IRepository<T>`, `IServis<T>`, `IDogrulayici<T>`, `IYapayZekaServisi` |
 | Çok biçimlilik (override) | `GorunenAd`, servislerin `EklemedenOnce/SilmedenOnce` kancaları, `BuyukbasDegerHesaplayici` / `KanatliDegerHesaplayici`, `GeminiServisi` / `OllamaServisi`, `SaveChanges` |
 | Kapsülleme | Ağırlık/fiyat/süt miktarı setter'larında doğrulama, `protected` üyeler |
-| Generic yapılar | `EfRepository<T> where T : BaseEntity, new()`, `ServisBase<T>`, `Ac<TForm>()`, `EnumDoldur<TEnum>()` |
+| Generic yapılar | `EfRepository<T> where T : BaseEntity, new()`, `ServisBase<T>`, `AnaForm.Ac<TForm>()`, `EnumDoldur<TEnum>()` |
 | Koleksiyonlar | `List<T>`, `Dictionary<HayvanKategorisi, DegerHesaplayici>`, LINQ |
 | İstisna yönetimi | `IsKuraliException`, `DogrulamaException`; tüm arayüz işlemleri try/catch ile `Mesaj.Hata()` |
 | Tasarım desenleri | Repository, Strategy + Factory (değer hesaplama, yapay zeka sağlayıcısı), Template Method (doğrulama, formlar) |
@@ -65,7 +66,7 @@ Tur 1──* Irk 1──* Hayvan *──1 Ciftlik
 
 ## Kurulum ve çalıştırma
 1. Visual Studio 2026 (.NET masaüstü geliştirme) ve DevExpress 26.1 kurulu olmalıdır.
-2. Repoyu klonlayın ve `AkilliCiftlik.sln` dosyasını açın.
+2. Repoyu klonlayın ve `AkilliCiftlik.slnx` dosyasını açın.
 3. `src/AkilliCiftlik.UI/appsettings.example.json` dosyasını aynı klasöre **`appsettings.json`** adıyla kopyalayın.
 4. Yapay zeka için [aistudio.google.com/apikey](https://aistudio.google.com/apikey) adresinden ücretsiz bir Gemini anahtarı alıp
    `ApiAnahtari` alanına yazın. (Alternatif: `"Saglayici": "Ollama"` ve `"Model": "llama3.2"`.)

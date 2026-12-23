@@ -18,7 +18,7 @@ public class SaglikListeFormu : ListeFormuBase
         {
             using var form = new SaglikDanismaFormu((SeciliKayit as SaglikKaydi)?.HayvanId);
             form.ShowDialog(this);
-        }).Width = 180;
+        }).Width = 215;
 
         // Kontrol tarihi geçmiş kayıtlar kırmızı, 7 gün içinde olanlar turuncu gösterilir.
         Gorunum.RowStyle += (_, e) =>
@@ -114,7 +114,7 @@ public class SaglikDanismaFormu : XtraForm
     public SaglikDanismaFormu(int? hayvanId)
     {
         Text = "Yapay Zeka Sağlık Danışmanı";
-        Size = new Size(560, 360);
+        Size = new Size(640, 400);
         StartPosition = FormStartPosition.CenterParent;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = MinimizeBox = false;
@@ -128,6 +128,8 @@ public class SaglikDanismaFormu : XtraForm
         _belirtiler.Properties.NullValuePrompt = "Ör: 2 gündür iştahsız, ateşi var, süt verimi düştü, topallıyor...";
         var danis = new SimpleButton { Text = "Yapay Zekaya Danış" };
         danis.ImageOptions.SvgImage = Ikon.YapayZeka;
+        danis.ImageOptions.SvgImageSize = new Size(20, 20);
+        Tema.AnaButon(danis);
         danis.Click += async (_, _) => await Danis(hayvanlar);
 
         yerlesim.AddItem("Hayvan", _hayvan);

@@ -14,7 +14,7 @@ public class SutListeFormu : ListeFormuBase
 
     public SutListeFormu() : base("Süt Üretimi")
     {
-        ButonEkle("Yapay Zeka Verim Analizi", Ikon.YapayZeka, async () => await VerimAnalizi()).Width = 200;
+        ButonEkle("Yapay Zeka Verim Analizi", Ikon.YapayZeka, async () => await VerimAnalizi()).Width = 225;
     }
 
     protected override object VeriGetir() => _servis.Listele().OrderByDescending(x => x.Tarih).ThenBy(x => x.HayvanId).ToList();

@@ -14,7 +14,7 @@ namespace AkilliCiftlik.UI.Formlar;
 /// Izgara, araç çubuğu, arama, Excel'e aktarma ve hata yönetimi burada bir kez yazılır;
 /// alt sınıflar yalnızca veri kaynağını ve düzenleme formunu belirtir.
 /// </summary>
-public abstract class ListeFormuBase : XtraForm
+public abstract class ListeFormuBase : XtraForm, IYenilenebilir
 {
     protected GridControl Izgara { get; }
     protected GridView Gorunum { get; }
@@ -44,19 +44,31 @@ public abstract class ListeFormuBase : XtraForm
         {
             if (e.KeyCode == Keys.Delete) SilTiklandi();
             if (e.KeyCode == Keys.Enter) DuzenleTiklandi();
+            if (e.KeyCode == Keys.F5) Yenile();
         };
 
-        AracCubugu = new PanelControl { Dock = DockStyle.Top, Height = 44 };
-        AracCubugu.Padding = new Padding(4);
+        // Ferah görünüm: yüksek satırlar, yalnızca yatay çizgiler, kalın sütun başlıkları
+        Gorunum.RowHeight = 34;
+        Gorunum.ColumnPanelRowHeight = 38;
+        Gorunum.OptionsView.ShowVerticalLines = DevExpress.Utils.DefaultBoolean.False;
+        Gorunum.OptionsView.ShowIndicator = false;
+        Gorunum.FocusRectStyle = DrawFocusRectStyle.None;
+        Gorunum.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+        Gorunum.Appearance.HeaderPanel.Font = new Font("Segoe UI Semibold", 10f);
+        Gorunum.Appearance.FooterPanel.Font = new Font("Segoe UI Semibold", 10f);
+        Gorunum.CustomDrawCell += RozetCiz;
+
+        AracCubugu = new PanelControl { Dock = DockStyle.Top, Height = 56, BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder };
+        AracCubugu.Padding = new Padding(12, 10, 12, 10);
 
         Controls.Add(Izgara);
         Controls.Add(AracCubugu);
 
-        ButonEkle("Yeni", Ikon.Ekle, YeniTiklandi);
+        Tema.AnaButon(ButonEkle("Yeni", null, YeniTiklandi));
         ButonEkle("Düzenle", Ikon.Duzenle, DuzenleTiklandi);
         ButonEkle("Sil", Ikon.Sil, SilTiklandi);
         ButonEkle("Yenile", Ikon.Yenile, Yenile);
-        ButonEkle("Excel'e Aktar", Ikon.Excel, ExceleAktar);
+        ButonEkle("Excel'e Aktar", Ikon.Excel, ExceleAktar).Width = 150;
         ButonEkle("Yazdır", Ikon.Yazdir, () => Izgara.ShowRibbonPrintPreview());
     }
 
@@ -91,15 +103,38 @@ public abstract class ListeFormuBase : XtraForm
         {
             Text = metin,
             Dock = DockStyle.Left,
-            Width = 120,
-            Margin = new Padding(2)
+            Width = 125
         };
         buton.ImageOptions.SvgImage = ikon;
         buton.ImageOptions.SvgImageSize = new Size(20, 20);
         buton.Click += (_, _) => Guvenli(tiklandi);
         AracCubugu.Controls.Add(buton);
         buton.BringToFront(); // eklenme sırasına göre soldan sağa diz
+        var bosluk = new PanelControl { Dock = DockStyle.Left, Width = 8, BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder };
+        AracCubugu.Controls.Add(bosluk);
+        bosluk.BringToFront();
         return buton;
+    }
+
+    public void VerileriYenile() => Yenile();
+
+    /// <summary>Durum, işlem ve ödeme türü sütunlarını renkli rozet olarak çizer.</summary>
+    private void RozetCiz(object? sender, DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
+    {
+        if (e.Column.ColumnEdit is not RepositoryItemImageComboBox || Tema.RozetRengi(e.DisplayText) is not { } renk) return;
+        e.DefaultDraw(); // satır zemini ve seçim rengi
+        var g = e.Cache.Graphics;
+        var yazi = TextRenderer.MeasureText(e.DisplayText, e.Appearance.Font);
+        var kutu = new RectangleF(e.Bounds.X + 6, e.Bounds.Y + (e.Bounds.Height - yazi.Height - 4) / 2f, yazi.Width + 14, yazi.Height + 4);
+        var eski = g.SmoothingMode;
+        g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+        using (var yol = Cizim.YuvarlakDikdortgen(kutu, kutu.Height / 2))
+        using (var firca = new SolidBrush(renk))
+            g.FillPath(firca, yol);
+        g.SmoothingMode = eski;
+        TextRenderer.DrawText(g, e.DisplayText, e.Appearance.Font, Rectangle.Round(kutu), Color.White,
+            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+        e.Handled = true;
     }
 
     protected void Yenile()

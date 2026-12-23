@@ -16,6 +16,7 @@ internal static class Program
         CultureInfo.DefaultThreadCurrentUICulture = tr;
 
         ApplicationConfiguration.Initialize();
+        Tema.Baslat();
 
         // Yakalanmamış hatalar uygulamayı çökertmek yerine kullanıcıya gösterilir.
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);

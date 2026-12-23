@@ -22,21 +22,19 @@ public abstract class DuzenleFormuBase : XtraForm
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;
-        Size = new Size(520, 480);
+        Size = new Size(560, 480);
 
         Yerlesim = new LayoutControl { Dock = DockStyle.Fill };
         Controls.Add(Yerlesim);
 
-        var butonPaneli = new PanelControl { Dock = DockStyle.Bottom, Height = 48 };
+        var butonPaneli = new PanelControl { Dock = DockStyle.Bottom, Height = 60, BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder };
         var kaydet = new SimpleButton { Text = "Kaydet", Width = 110, Dock = DockStyle.Right };
-        kaydet.ImageOptions.SvgImage = Ikon.Kaydet;
-        kaydet.ImageOptions.SvgImageSize = new Size(18, 18);
+        Tema.AnaButon(kaydet);
         var iptal = new SimpleButton { Text = "İptal", Width = 110, Dock = DockStyle.Right, DialogResult = DialogResult.Cancel };
-        iptal.ImageOptions.SvgImage = Ikon.Iptal;
-        iptal.ImageOptions.SvgImageSize = new Size(18, 18);
-        butonPaneli.Padding = new Padding(6);
-        butonPaneli.Controls.Add(kaydet);
+        butonPaneli.Padding = new Padding(16, 10, 16, 14);
         butonPaneli.Controls.Add(iptal);
+        butonPaneli.Controls.Add(new PanelControl { Dock = DockStyle.Right, Width = 8, BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder });
+        butonPaneli.Controls.Add(kaydet);
         Controls.Add(butonPaneli);
 
         AcceptButton = kaydet;
@@ -62,6 +60,16 @@ public abstract class DuzenleFormuBase : XtraForm
         {
             Yerlesim.EndUpdate();
         }
+        BoyuAyarla(butonPaneliYuksekligi: 60);
+    }
+
+    /// <summary>Pencere yüksekliğini alan sayısına göre belirler; altta boşluk kalmaz.</summary>
+    private void BoyuAyarla(int butonPaneliYuksekligi)
+    {
+        Yerlesim.Update();
+        var enAlt = Yerlesim.Controls.Cast<Control>().Where(c => c.Visible).Select(c => c.Bottom).DefaultIfEmpty(200).Max();
+        ClientSize = new Size(ClientSize.Width, enAlt + 16 + LogicalToDeviceUnits(butonPaneliYuksekligi));
+        CenterToParent();
     }
 
     /// <summary>Editörleri oluşturup Alan() ile forma ekler.</summary>

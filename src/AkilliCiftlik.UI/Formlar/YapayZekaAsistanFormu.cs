@@ -32,7 +32,7 @@ public class YapayZekaAsistanFormu : XtraForm
         _sohbet.Properties.ScrollBars = ScrollBars.Vertical;
         _sohbet.Properties.Appearance.Font = new Font("Segoe UI", 10.5f);
 
-        var hazirPanel = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 44, Padding = new Padding(4) };
+        var hazirPanel = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(10, 8, 10, 8) };
         foreach (var soru in HazirSorular)
         {
             var b = new SimpleButton { Text = soru, AutoSize = true, Margin = new Padding(3) };
@@ -45,7 +45,7 @@ public class YapayZekaAsistanFormu : XtraForm
         temizle.Click += (_, _) => { _asistan?.SohbetiTemizle(); _sohbet.Text = ""; Karsila(); };
         hazirPanel.Controls.Add(temizle);
 
-        var altPanel = new PanelControl { Dock = DockStyle.Bottom, Height = 48, Padding = new Padding(6) };
+        var altPanel = new PanelControl { Dock = DockStyle.Bottom, Height = 58, Padding = new Padding(12, 10, 12, 10), BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder };
         _soru.Dock = DockStyle.Fill;
         _soru.Properties.NullValuePrompt = "Çiftliğinizle ilgili bir soru yazın ve Enter'a basın...";
         _soru.Properties.Appearance.Font = new Font("Segoe UI", 11);
@@ -58,7 +58,7 @@ public class YapayZekaAsistanFormu : XtraForm
         _gonder.Text = "Gönder";
         _gonder.Dock = DockStyle.Right;
         _gonder.Width = 110;
-        _gonder.ImageOptions.SvgImage = Ikon.YapayZeka;
+        Tema.AnaButon(_gonder);
         _gonder.Click += async (_, _) => await Sor(_soru.Text);
         altPanel.Controls.Add(_soru);
         altPanel.Controls.Add(_gonder);
