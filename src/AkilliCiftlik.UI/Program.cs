@@ -1,15 +1,44 @@
-﻿namespace AkilliCiftlik.UI;
-internal static class Program {
-    /// <summary>
-    ///  The main entry point for the application.
-    /// </summary>
+using System.Globalization;
+using AkilliCiftlik.DataAccess.Context;
+using AkilliCiftlik.UI.Ortak;
+using Microsoft.EntityFrameworkCore;
+
+namespace AkilliCiftlik.UI;
+
+internal static class Program
+{
     [STAThread]
-    static void Main() {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
+    static void Main()
+    {
+        // Tarih, para birimi (₺) ve sayı biçimleri Türkçe gösterilsin.
+        var tr = new CultureInfo("tr-TR");
+        CultureInfo.DefaultThreadCurrentCulture = tr;
+        CultureInfo.DefaultThreadCurrentUICulture = tr;
+
         ApplicationConfiguration.Initialize();
 
+        // Yakalanmamış hatalar uygulamayı çökertmek yerine kullanıcıya gösterilir.
+        Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+        Application.ThreadException += (_, e) => Mesaj.Hata(e.Exception);
 
-        Application.Run(new Form1());
+        if (!VeritabaniniHazirla()) return;
+
+        Application.Run(new AnaForm());
+    }
+
+    /// <summary>Veritabanı yoksa oluşturur, varsa bekleyen migration'ları uygular.</summary>
+    private static bool VeritabaniniHazirla()
+    {
+        try
+        {
+            using var db = new CiftlikDbContext();
+            db.Database.Migrate();
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Mesaj.Hata(new Exception("Veritabanına bağlanılamadı. appsettings.json dosyasını kontrol edin.\n\n" + ex.Message));
+            return false;
+        }
     }
 }

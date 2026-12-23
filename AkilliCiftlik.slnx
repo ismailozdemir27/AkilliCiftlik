@@ -3,6 +3,6 @@
     <Project Path="src/AkilliCiftlik.Business/AkilliCiftlik.Business.csproj" />
     <Project Path="src/AkilliCiftlik.DataAccess/AkilliCiftlik.DataAccess.csproj" />
     <Project Path="src/AkilliCiftlik.Entities/AkilliCiftlik.Entities.csproj" />
-    <Project Path="src/AkilliCiftlik.UI/AkilliCiftlik.UI.csproj" />
+    <Project Path="src/AkilliCiftlik.UI/AkilliCiftlik.UI.csproj" DefaultStartup="true" />
   </Folder>
 </Solution>
