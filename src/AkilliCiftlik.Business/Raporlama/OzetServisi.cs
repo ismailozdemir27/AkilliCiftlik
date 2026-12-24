@@ -7,6 +7,16 @@ namespace AkilliCiftlik.Business.Raporlama;
 
 public record SayiOgesi(string Etiket, decimal Deger);
 
+/// <summary>Bir hayvanın son 7 gündeki günlük süt ortalaması ile ondan önceki 7 günün karşılaştırması.</summary>
+public record SutVerimiDegisimi(string HayvanAdi, string Tur, decimal Onceki, decimal Son)
+{
+    /// <summary>Günlük doğal oynamalar düşüş sayılmasın diye sınır %10'dur.</summary>
+    public const decimal DususSiniri = 10;
+
+    public decimal DegisimYuzdesi => Onceki == 0 ? 0 : (Son - Onceki) / Onceki * 100;
+    public bool DustuMu => DegisimYuzdesi < -DususSiniri;
+}
+
 /// <summary>Gösterge paneli ve yapay zeka asistanı için özet istatistikler üretir.</summary>
 public class OzetServisi
 {
@@ -42,6 +52,24 @@ public class OzetServisi
     {
         var kayitlar = _sut.Listele();
         return kayitlar.Count == 0 ? null : kayitlar.Max(k => k.Tarih);
+    }
+
+    /// <summary>İki haftada da süt kaydı olan mevcut hayvanlar; en çok düşen başta.</summary>
+    public List<SutVerimiDegisimi> SutVerimiDegisimleri()
+    {
+        var son = SonSutTarihi() ?? DateTime.Today;
+        var haftaBasi = son.AddDays(-7);
+        var oncekiHaftaBasi = son.AddDays(-14);
+        var hayvanlar = MevcutHayvanlar().ToDictionary(h => h.Id);
+        return _sut.Listele(s => s.Tarih > oncekiHaftaBasi && s.Tarih <= son)
+            .Where(s => hayvanlar.ContainsKey(s.HayvanId))
+            .GroupBy(s => s.HayvanId)
+            .Where(g => g.Any(s => s.Tarih > haftaBasi) && g.Any(s => s.Tarih <= haftaBasi))
+            .Select(g => new SutVerimiDegisimi(hayvanlar[g.Key].Ad ?? hayvanlar[g.Key].KupeNo, hayvanlar[g.Key].Irk?.Tur?.Ad ?? "",
+                g.Where(s => s.Tarih <= haftaBasi).Average(s => s.MiktarLitre),
+                g.Where(s => s.Tarih > haftaBasi).Average(s => s.MiktarLitre)))
+            .OrderBy(d => d.DegisimYuzdesi)
+            .ToList();
     }
 
     public List<SayiOgesi> AylikSatislar(int ay = 6)
@@ -91,22 +119,7 @@ public class OzetServisi
         var yaklasan = kontroller.Except(geciken).ToList();
         KontrolleriYaz(sb, $"ÖNÜMÜZDEKİ 30 GÜNDEKİ SAĞLIK KONTROLLERİ ({yaklasan.Count} adet):", yaklasan);
 
-        var dusenler = new List<string>();
-        var normaller = new List<string>();
-        foreach (var grup in sutKayitlari.GroupBy(s => s.HayvanId))
-        {
-            if (hayvanlar.FirstOrDefault(h => h.Id == grup.Key) is not { } h) continue;
-            var yeni = grup.Where(s => s.Tarih > son.AddDays(-7)).Select(s => s.MiktarLitre).ToList();
-            var eski = grup.Where(s => s.Tarih > son.AddDays(-14) && s.Tarih <= son.AddDays(-7)).Select(s => s.MiktarLitre).ToList();
-            if (yeni.Count == 0) continue;
-            if (eski.Count > 0 && yeni.Average() < eski.Average() * 0.9m)
-                dusenler.Add($"- {h.Ad}: günde {eski.Average():0.0} litreden {yeni.Average():0.0} litreye düştü");
-            else
-                normaller.Add($"{h.Ad} {yeni.Average():0.0}");
-        }
-        sb.AppendLine($"SON 7 GÜNDE SÜT VERİMİ DÜŞEN HAYVANLAR ({dusenler.Count} adet):");
-        sb.AppendLine(dusenler.Count == 0 ? "- yok" : string.Join("\n", dusenler));
-        sb.AppendLine($"Süt verimi normal olanlar (günlük ortalama litre): {string.Join(", ", normaller)}");
+        SutVerimleriniYaz(sb, SutVerimiDegisimleri());
 
         sb.AppendLine("SATIŞA ÇIKARMAYA EN UYGUN ADAYLAR (ilanda olmayan, 24 aydan büyük erkekler; en değerliden başlayarak):");
         foreach (var h in hayvanlar.Where(h => h.Durum == HayvanDurumu.Aktif && h.Cinsiyet == Cinsiyet.Erkek && h.YasAy >= 24)
@@ -121,6 +134,21 @@ public class OzetServisi
         foreach (var grup in hayvanlar.GroupBy(h => h.Irk?.Tur?.Ad))
             sb.AppendLine($"- {grup.Key}: " + string.Join("; ", grup.Select(h => $"{h.Ad} {h.Cinsiyet.Aciklama()} {h.YasAy} {h.Agirlik:0.#}")));
         return sb.ToString();
+    }
+
+    // Her satırda önceki ve yeni değer birlikte verilir; model eksik değeri tahmin etmek zorunda kalmaz.
+    private static void SutVerimleriniYaz(System.Text.StringBuilder sb, List<SutVerimiDegisimi> degisimler)
+    {
+        var dusenler = degisimler.Where(d => d.DustuMu).ToList();
+        sb.AppendLine($"SÜT VERİMİ DÜŞEN HAYVANLAR (tam liste, {dusenler.Count} adet):");
+        if (dusenler.Count == 0) sb.AppendLine("- yok");
+        foreach (var d in dusenler)
+            sb.AppendLine($"- {d.HayvanAdi} ({d.Tur}): günde {d.Onceki:0.0} litreden {d.Son:0.0} litreye düştü (%{-d.DegisimYuzdesi:0} azalma)");
+        sb.AppendLine("Bu listede olmayan hiçbir hayvanın süt verimi düşmedi. 'Başka var mı?' diye sorulursa cevap: Hayır, başka yok.");
+
+        sb.AppendLine("SÜT VERİMİ DÜŞMEYEN HAYVANLAR (önceki hafta -> bu hafta, günlük ortalama litre):");
+        foreach (var d in degisimler.Where(d => !d.DustuMu))
+            sb.AppendLine($"- {d.HayvanAdi} ({d.Tur}): {d.Onceki:0.0} -> {d.Son:0.0} (normal)");
     }
 
     private static void KontrolleriYaz(System.Text.StringBuilder sb, string baslik, List<SaglikKaydi> kontroller)

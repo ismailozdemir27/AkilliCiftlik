@@ -72,7 +72,9 @@ public class CiftlikAsistani
         var talimat = TemelTalimat +
             "\n\nKullanıcının çiftliğine ait GÜNCEL VERİLER aşağıdadır. Soruları bu verilere dayanarak cevapla; " +
             "verilerde olmayan bilgiyi uydurma, 'kayıtlarda yok' de. Yalnızca Türkçe yaz. " +
-            "Yalnızca soruyla ilgili başlığı kullan, sayıları ve isimleri aynen aktar.\n\n" + new OzetServisi().MetinOzeti();
+            "Yalnızca soruyla ilgili başlığı kullan, sayıları ve isimleri aynen aktar. " +
+            "Süt verimi düşen hayvanı söylerken kaç litreden kaç litreye düştüğünü yaz; " +
+            "verimi normal olan hayvana 'düştü' deme.\n\n" + new OzetServisi().MetinOzeti();
 
         _sohbetGecmisi.Add(new SohbetMesaji(true, soru));
         try
