@@ -27,11 +27,10 @@ public abstract class HttpYapayZekaServisi : IYapayZekaServisi
 
     public async Task<string> YanitAlAsync(string sistemTalimati, IReadOnlyList<SohbetMesaji> mesajlar, CancellationToken iptal = default)
     {
-        using var istek = IstekOlustur(sistemTalimati, mesajlar);
         HttpResponseMessage cevap;
         try
         {
-            cevap = await Http.SendAsync(istek, iptal);
+            cevap = await GonderAsync(() => IstekOlustur(sistemTalimati, mesajlar), iptal);
         }
         catch (HttpRequestException ex)
         {
@@ -51,6 +50,24 @@ public abstract class HttpYapayZekaServisi : IYapayZekaServisi
             var json = JsonNode.Parse(govde) ?? throw new IsKuraliException("Yapay zeka boş yanıt döndürdü.");
             var metin = YanitiCoz(json);
             return string.IsNullOrWhiteSpace(metin) ? "(Yapay zeka bir yanıt üretmedi.)" : metin.Trim();
+        }
+    }
+
+    /// <summary>Anlık bağlantı kopması veya sunucu yoğunluğunda (503) isteği kısa aralıklarla yeniden dener.</summary>
+    private static async Task<HttpResponseMessage> GonderAsync(Func<HttpRequestMessage> istekOlustur, CancellationToken iptal)
+    {
+        const int enFazlaDeneme = 3;
+        for (var deneme = 1; ; deneme++)
+        {
+            using var istek = istekOlustur(); // aynı istek nesnesi ikinci kez gönderilemez
+            try
+            {
+                var cevap = await Http.SendAsync(istek, iptal);
+                if (cevap.StatusCode != System.Net.HttpStatusCode.ServiceUnavailable || deneme == enFazlaDeneme) return cevap;
+                cevap.Dispose();
+            }
+            catch (HttpRequestException) when (deneme < enFazlaDeneme) { }
+            await Task.Delay(TimeSpan.FromSeconds(deneme), iptal);
         }
     }
 
