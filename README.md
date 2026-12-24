@@ -85,5 +85,13 @@ Kod değişince komutu tekrar çalıştırmak yeterlidir; kurulu uygulamanın ve
 
 > `appsettings.json` ve veritabanı dosyası `.gitignore` ile repodan hariç tutulur; API anahtarı repoya yüklenmez.
 
+## Testler
+`tests/AkilliCiftlik.Tests` projesi (xUnit) doğrulama kurallarını, değer hesaplamayı ve servislerdeki iş kurallarını sınar.
+Her test kendi geçici SQLite veritabanıyla çalışır, uygulamanın verisine dokunmaz.
+
+```powershell
+dotnet test
+```
+
 ## Yapay zeka araçlarının kullanımı
 Geliştirme sürecinde kod yazımında yapay zeka asistanından (Claude) yardım alınmıştır.

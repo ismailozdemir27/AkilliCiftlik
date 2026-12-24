@@ -5,4 +5,7 @@
     <Project Path="src/AkilliCiftlik.Entities/AkilliCiftlik.Entities.csproj" />
     <Project Path="src/AkilliCiftlik.UI/AkilliCiftlik.UI.csproj" DefaultStartup="true" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AkilliCiftlik.Tests/AkilliCiftlik.Tests.csproj" />
+  </Folder>
 </Solution>
