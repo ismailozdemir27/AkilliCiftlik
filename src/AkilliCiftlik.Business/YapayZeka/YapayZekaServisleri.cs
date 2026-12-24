@@ -141,6 +141,6 @@ public static class YapayZekaFabrikasi
                 "2) Uygulama klasöründeki appsettings.json dosyasında \"ApiAnahtari\" alanına yapıştırın.\n" +
                 "3) Uygulamayı yeniden başlatın.");
 
-        return new GeminiServisi(anahtar, UygulamaAyarlari.Oku("YapayZeka:Model") ?? "gemini-3.8-flash");
+        return new GeminiServisi(anahtar, UygulamaAyarlari.Oku("YapayZeka:Model") ?? "gemini-3.5-flash-lite");
     }
 }
