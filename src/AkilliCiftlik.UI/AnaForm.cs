@@ -21,6 +21,7 @@ public class AnaForm : XtraForm
     private readonly SimpleButton _temaButonu = new();
     private readonly Dictionary<Type, Form> _ekranlar = new();
     private Action _ilkEkraniAc = () => { };
+    private AccordionControlElement? _acikEkranOgesi;
 
     public AnaForm()
     {
@@ -94,6 +95,7 @@ public class AnaForm : XtraForm
         {
             using var form = new SaglikDanismaFormu(null);
             form.ShowDialog(this);
+            _menu.SelectedElement = _acikEkranOgesi; // pencere kapanınca menüde açık olan ekran seçili kalsın
         };
 
         _solPanel.Controls.Add(_menu);
@@ -124,7 +126,7 @@ public class AnaForm : XtraForm
         var oge = MenuOgesiOlustur(grup, metin, cizim);
         void EkraniAc()
         {
-            _menu.SelectedElement = oge;
+            _menu.SelectedElement = _acikEkranOgesi = oge;
             _baslik.Text = metin;
             _altBaslik.Text = aciklama;
             Ac<TForm>();

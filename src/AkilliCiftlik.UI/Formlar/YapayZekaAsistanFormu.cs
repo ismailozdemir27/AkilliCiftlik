@@ -125,7 +125,7 @@ public class YapayZekaAsistanFormu : XtraForm
 
     private void Yaz(string kim, string metin)
     {
-        var satirlar = metin.Replace("\r\n", "\n").Replace("\n", Environment.NewLine);
+        var satirlar = YapayZekaMetni.Duzelt(metin);
         _sohbet.Text += $"{(_sohbet.Text.Length > 0 ? Environment.NewLine + Environment.NewLine : "")}▌ {kim}  ({DateTime.Now:HH:mm}){Environment.NewLine}{satirlar}";
         _sohbet.SelectionStart = _sohbet.Text.Length;
         _sohbet.ScrollToCaret();
