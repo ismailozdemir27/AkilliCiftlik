@@ -96,12 +96,20 @@ public class IlanServisi() : ServisBase<Ilan>(new IlanDogrulayici())
     {
         if (ilan.Durum != IlanDurumu.Aktif)
             throw new IsKuraliException("Yeni ilan yalnızca 'Aktif' durumda oluşturulabilir.");
-        if (Repo.VarMi(x => x.HayvanId == ilan.HayvanId && x.Durum == IlanDurumu.Aktif))
+        IlanVerilebilirMi(ilan);
+    }
+
+    private void IlanVerilebilirMi(Ilan ilan)
+    {
+        if (BaskaAktifIlanVarMi(ilan))
             throw new IsKuraliException("Bu hayvanın zaten aktif bir ilanı var.");
         var hayvan = new EfRepository<Hayvan>().Getir(ilan.HayvanId);
         if (hayvan is null || hayvan.Durum is HayvanDurumu.Satildi or HayvanDurumu.Oldu)
             throw new IsKuraliException("Satılmış veya ölmüş bir hayvan için ilan verilemez.");
     }
+
+    private bool BaskaAktifIlanVarMi(Ilan ilan) =>
+        Repo.VarMi(x => x.HayvanId == ilan.HayvanId && x.Id != ilan.Id && x.Durum == IlanDurumu.Aktif);
 
     protected override void EklendiktenSonra(Ilan ilan) => HayvanDurumunuDegistir(ilan.HayvanId, HayvanDurumu.Satista);
 
@@ -114,10 +122,22 @@ public class IlanServisi() : ServisBase<Ilan>(new IlanDogrulayici())
             throw new IsKuraliException("Satışı tamamlanmış ilan değiştirilemez.");
         if (ilan.Durum == IlanDurumu.Satildi)
             throw new IsKuraliException("İlan 'Satıldı' durumuna yalnızca Satış ekranından getirilebilir.");
+        if (ilan.Durum == IlanDurumu.Aktif && eski.Durum != IlanDurumu.Aktif)
+            IlanVerilebilirMi(ilan);
     }
 
-    protected override void GuncellendiktenSonra(Ilan ilan) =>
-        HayvanDurumunuDegistir(ilan.HayvanId, ilan.Durum == IlanDurumu.Aktif ? HayvanDurumu.Satista : HayvanDurumu.Aktif);
+    protected override void GuncellendiktenSonra(Ilan ilan)
+    {
+        if (ilan.Durum == IlanDurumu.Aktif)
+        {
+            HayvanDurumunuDegistir(ilan.HayvanId, HayvanDurumu.Satista);
+            return;
+        }
+        // İptal edilen ilan, sonradan satılmış veya yeni ilana çıkmış hayvanın durumunu bozmamalı.
+        var hayvan = new EfRepository<Hayvan>().Getir(ilan.HayvanId);
+        if (hayvan?.Durum == HayvanDurumu.Satista && !BaskaAktifIlanVarMi(ilan))
+            HayvanDurumunuDegistir(ilan.HayvanId, HayvanDurumu.Aktif);
+    }
 
     protected override void SilmedenOnce(int id)
     {
