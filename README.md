@@ -73,6 +73,16 @@ Tur 1──* Irk 1──* Hayvan *──1 Ciftlik
 5. `AkilliCiftlik.UI` projesini başlangıç projesi yapıp **F5** ile çalıştırın.
    Veritabanı (`AkilliCiftlik.db`) ilk çalıştırmada örnek verilerle otomatik oluşturulur.
 
+### Masaüstüne kurma
+`appsettings.json` hazırlandıktan sonra proje klasöründe şu komut uygulamayı `Kullanıcı klasörü\AkilliCiftlik` altına yayınlar
+ve masaüstüne **Akıllı Çiftlik** kısayolunu koyar:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File kur.ps1
+```
+
+Kod değişince komutu tekrar çalıştırmak yeterlidir; kurulu uygulamanın veritabanı korunur.
+
 > `appsettings.json` ve veritabanı dosyası `.gitignore` ile repodan hariç tutulur; API anahtarı repoya yüklenmez.
 
 ## Yapay zeka araçlarının kullanımı
