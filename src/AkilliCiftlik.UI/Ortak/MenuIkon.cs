@@ -5,13 +5,14 @@ using DevExpress.Utils.Svg;
 namespace AkilliCiftlik.UI.Ortak;
 
 /// <summary>
-/// Menü ve kartlarda kullanılan tek renkli SVG ikonlar (Google Material Icons, Apache 2.0).
+/// Menü ve kartlarda kullanılan tek renkli SVG ikonlar (Google Material Icons, Apache 2.0; inek amblemi hariç).
 /// Renk parametre olarak verildiği için aynı çizim farklı zeminlerde kullanılabilir.
 /// </summary>
 public static class MenuIkon
 {
     public const string Gosterge = "M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z";
-    public const string Hayvan = "M4.5 7a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM9 3a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM15 3a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM19.5 7a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.91-.46-.54-1.05-1.08-1.75-1.32-.11-.04-.22-.07-.33-.09-.25-.04-.52-.04-.78-.04s-.53 0-.79.05c-.11.02-.22.05-.33.09-.7.24-1.28.78-1.75 1.32-.87 1.02-1.6 1.89-2.48 2.91-1.31 1.31-2.92 2.76-2.62 4.79.29 1.02 1.02 2.03 2.33 2.32.73.15 3.06-.44 5.54-.44h.18c2.48 0 4.81.58 5.54.44 1.31-.29 2.04-1.31 2.33-2.32.31-2.04-1.3-3.49-2.61-4.8z";
+    /// <summary>Uygulama amblemi: inek başı (projeye özel çizim).</summary>
+    public const string Hayvan = "M8.2 5H15.8C17 5 17.8 6 17.6 7.3L16.6 13H7.4L6.4 7.3C6.2 6 7 5 8.2 5zM8.5 9a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0zM13.3 9a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0zM8 14H16C18 14 19 15.6 19 17.4C19 20 16.4 21.5 12 21.5C7.6 21.5 5 20 5 17.4C5 15.6 6 14 8 14zM8.3 17.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0zM13.5 17.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0zM7.6 4.2C6.2 4.2 5 3.4 4.8 1.6C3.2 3.4 3.6 5.8 5.5 6.4C5.6 5.4 6.4 4.5 7.6 4.2zM16.4 4.2C17.8 4.2 19 3.4 19.2 1.6C20.8 3.4 20.4 5.8 18.5 6.4C18.4 5.4 17.6 4.5 16.4 4.2zM5.5 7.6C3.8 7 1.9 7.4 .8 8.8C2 10.9 4.2 11.4 6 10.6zM18.5 7.6C20.2 7 22.1 7.4 23.2 8.8C22 10.9 19.8 11.4 18 10.6z";
     public const string Saglik = "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z";
     public const string Sut = "M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8z";
     public const string Ciftlik = "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z";
