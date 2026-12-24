@@ -79,8 +79,7 @@ public class GeminiServisi : HttpYapayZekaServisi
             {
                 role = m.KullaniciMi ? "user" : "model",
                 parts = new[] { new { text = m.Metin } }
-            }),
-            generationConfig = new { temperature = 0.6 }
+            })
         };
         var istek = new HttpRequestMessage(HttpMethod.Post,
             $"https://generativelanguage.googleapis.com/v1beta/models/{Model}:generateContent")
@@ -142,6 +141,6 @@ public static class YapayZekaFabrikasi
                 "2) Uygulama klasöründeki appsettings.json dosyasında \"ApiAnahtari\" alanına yapıştırın.\n" +
                 "3) Uygulamayı yeniden başlatın.");
 
-        return new GeminiServisi(anahtar, UygulamaAyarlari.Oku("YapayZeka:Model") ?? "gemini-2.5-flash");
+        return new GeminiServisi(anahtar, UygulamaAyarlari.Oku("YapayZeka:Model") ?? "gemini-3.8-flash");
     }
 }
