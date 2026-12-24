@@ -4,6 +4,8 @@ Nesne Tabanlı Programlama dersi dönem projesi. Çiftlikteki hayvanları, sağl
 hayvanların canlı hayvan pazarında ilana çıkarılıp satılmasını sağlayan ve **yapay zeka destekli**
 bir Windows masaüstü uygulamasıdır.
 
+![Gösterge paneli](docs/ekranlar/gosterge-paneli.png)
+
 ## Özellikler
 
 | Modül | Açıklama |
@@ -25,6 +27,14 @@ bir Windows masaüstü uygulamasıdır.
 4. **Sağlık danışmanı:** Girilen belirtilere göre ön değerlendirme ve aciliyet seviyesi verir (teşhis değildir).
 
 Sağlayıcı olarak **Google Gemini** (ücretsiz API anahtarı) ya da yerel **Ollama** modeli kullanılabilir.
+
+## Ekran görüntüleri
+| | |
+|---|---|
+| ![Hayvanlar](docs/ekranlar/hayvanlar.png) Hayvanlar | ![Sağlık kayıtları](docs/ekranlar/saglik-kayitlari.png) Sağlık kayıtları |
+| ![Süt üretimi](docs/ekranlar/sut-uretimi.png) Süt üretimi | ![Pazar ilanları](docs/ekranlar/pazar-ilanlari.png) Pazar ilanları |
+| ![Satışlar](docs/ekranlar/satislar.png) Satışlar | ![Çiftlik asistanı](docs/ekranlar/asistan.png) Çiftlik asistanı |
+| ![Koyu tema](docs/ekranlar/koyu-tema.png) Koyu tema | |
 
 ## Kullanılan teknolojiler
 - C# / .NET 10, Windows Forms, Visual Studio 2026
@@ -63,6 +73,8 @@ Tur 1──* Irk 1──* Hayvan *──1 Ciftlik
         *           *            *
    SaglikKaydi   SutKaydi       Ilan 1──0..1 Satis *──1 Musteri
 ```
+
+Ayrıntılı ER ve sınıf (UML) diyagramları: [docs/diyagramlar.md](docs/diyagramlar.md)
 
 ## Kurulum ve çalıştırma
 1. Visual Studio 2026 (.NET masaüstü geliştirme) ve DevExpress 26.1 kurulu olmalıdır.
