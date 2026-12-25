@@ -1,4 +1,5 @@
 using AkilliCiftlik.Business.Degerleme;
+using AkilliCiftlik.Business.Guvenlik;
 using AkilliCiftlik.Business.Services;
 using AkilliCiftlik.Entities.Concrete;
 using AkilliCiftlik.Entities.Enums;
@@ -13,7 +14,7 @@ public class HayvanListeFormu : ListeFormuBase
 {
     private readonly HayvanServisi _servis = new();
 
-    public HayvanListeFormu() : base("Hayvanlar")
+    public HayvanListeFormu() : base("Hayvanlar", Modul.Hayvanlar)
     {
         // Tahmini değer veritabanında tutulmaz; her satır için çok biçimli hesaplayıcı ile hesaplanır.
         Gorunum.CustomUnboundColumnData += (_, e) =>

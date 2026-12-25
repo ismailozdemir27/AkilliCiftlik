@@ -22,6 +22,7 @@ public class CiftlikDbContext : DbContext
     public DbSet<Ilan> Ilanlar => Set<Ilan>();
     public DbSet<Satis> Satislar => Set<Satis>();
     public DbSet<Gider> Giderler => Set<Gider>();
+    public DbSet<Kullanici> Kullanicilar => Set<Kullanici>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

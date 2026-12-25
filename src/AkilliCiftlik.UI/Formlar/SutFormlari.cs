@@ -1,3 +1,4 @@
+using AkilliCiftlik.Business.Guvenlik;
 using AkilliCiftlik.Business.Services;
 using AkilliCiftlik.Business.YapayZeka;
 using AkilliCiftlik.Entities.Concrete;
@@ -12,7 +13,7 @@ public class SutListeFormu : ListeFormuBase
 {
     private readonly SutKaydiServisi _servis = new();
 
-    public SutListeFormu() : base("Süt Üretimi")
+    public SutListeFormu() : base("Süt Üretimi", Modul.Sut)
     {
         ButonEkle("Yapay Zeka Verim Analizi", Ikon.YapayZeka, async () => await VerimAnalizi()).Width = 225;
     }

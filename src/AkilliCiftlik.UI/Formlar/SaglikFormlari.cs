@@ -1,3 +1,4 @@
+using AkilliCiftlik.Business.Guvenlik;
 using AkilliCiftlik.Business.Services;
 using AkilliCiftlik.Business.YapayZeka;
 using AkilliCiftlik.Entities.Concrete;
@@ -12,7 +13,7 @@ public class SaglikListeFormu : ListeFormuBase
 {
     private readonly SaglikKaydiServisi _servis = new();
 
-    public SaglikListeFormu() : base("Sağlık Kayıtları")
+    public SaglikListeFormu() : base("Sağlık Kayıtları", Modul.Saglik)
     {
         ButonEkle("Yapay Zeka Danışmanı", Ikon.YapayZeka, () =>
         {

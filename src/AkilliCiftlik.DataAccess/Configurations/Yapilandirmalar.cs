@@ -127,3 +127,15 @@ public class GiderYapilandirma : IEntityTypeConfiguration<Gider>
         b.HasOne(x => x.Hayvan).WithMany().HasForeignKey(x => x.HayvanId).OnDelete(DeleteBehavior.Restrict);
     }
 }
+
+public class KullaniciYapilandirma : IEntityTypeConfiguration<Kullanici>
+{
+    public void Configure(EntityTypeBuilder<Kullanici> b)
+    {
+        b.ToTable("Kullanicilar");
+        b.Property(x => x.KullaniciAdi).HasMaxLength(30).IsRequired();
+        b.HasIndex(x => x.KullaniciAdi).IsUnique();
+        b.Property(x => x.AdSoyad).HasMaxLength(100).IsRequired();
+        b.Property(x => x.SifreOzeti).HasMaxLength(200).IsRequired();
+    }
+}

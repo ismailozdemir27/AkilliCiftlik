@@ -1,3 +1,4 @@
+using AkilliCiftlik.Business.Guvenlik;
 using AkilliCiftlik.Business.Services;
 using AkilliCiftlik.Entities.Concrete;
 using AkilliCiftlik.Entities.Enums;
@@ -8,7 +9,7 @@ using DevExpress.XtraEditors.Controls;
 
 namespace AkilliCiftlik.UI.Formlar;
 
-public class GiderListeFormu() : ListeFormuBase("Giderler")
+public class GiderListeFormu() : ListeFormuBase("Giderler", Modul.Giderler)
 {
     private readonly GiderServisi _servis = new();
 

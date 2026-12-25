@@ -1,3 +1,4 @@
+using AkilliCiftlik.Business.Guvenlik;
 using AkilliCiftlik.Entities.Abstract;
 using AkilliCiftlik.Entities.Enums;
 using AkilliCiftlik.UI.Ortak;
@@ -20,8 +21,12 @@ public abstract class ListeFormuBase : XtraForm, IYenilenebilir
     protected GridView Gorunum { get; }
     protected PanelControl AracCubugu { get; }
 
-    protected ListeFormuBase(string baslik)
+    /// <summary>Kullanıcının rolü bu ekranda değişiklik yapmaya izin veriyor mu?</summary>
+    private readonly bool _degistirebilir;
+
+    protected ListeFormuBase(string baslik, Modul modul)
     {
+        _degistirebilir = Oturum.Degistirebilir(modul);
         Text = baslik;
         Size = new Size(1000, 600);
 
@@ -39,11 +44,11 @@ public abstract class ListeFormuBase : XtraForm, IYenilenebilir
         Gorunum.OptionsView.ShowFooter = true;
         Gorunum.OptionsSelection.EnableAppearanceFocusedCell = false;
         Gorunum.GroupPanelText = "Gruplamak için bir sütun başlığını buraya sürükleyin";
-        Gorunum.DoubleClick += (_, _) => DuzenleTiklandi();
+        Gorunum.DoubleClick += (_, _) => { if (_degistirebilir) DuzenleTiklandi(); };
         Gorunum.KeyDown += (_, e) =>
         {
-            if (e.KeyCode == Keys.Delete) SilTiklandi();
-            if (e.KeyCode == Keys.Enter) DuzenleTiklandi();
+            if (e.KeyCode == Keys.Delete && _degistirebilir) SilTiklandi();
+            if (e.KeyCode == Keys.Enter && _degistirebilir) DuzenleTiklandi();
             if (e.KeyCode == Keys.F5) Yenile();
         };
 
@@ -64,9 +69,12 @@ public abstract class ListeFormuBase : XtraForm, IYenilenebilir
         Controls.Add(Izgara);
         Controls.Add(AracCubugu);
 
-        Tema.AnaButon(ButonEkle("Yeni", null, YeniTiklandi));
-        ButonEkle("Düzenle", Ikon.Duzenle, DuzenleTiklandi);
-        ButonEkle("Sil", Ikon.Sil, SilTiklandi);
+        if (_degistirebilir)
+        {
+            Tema.AnaButon(ButonEkle("Yeni", null, YeniTiklandi));
+            ButonEkle("Düzenle", Ikon.Duzenle, DuzenleTiklandi);
+            ButonEkle("Sil", Ikon.Sil, SilTiklandi);
+        }
         ButonEkle("Yenile", Ikon.Yenile, Yenile);
         ButonEkle("Excel'e Aktar", Ikon.Excel, ExceleAktar).Width = 150;
         ButonEkle("Yazdır", Ikon.Yazdir, () => Izgara.ShowRibbonPrintPreview());

@@ -1,3 +1,4 @@
+using AkilliCiftlik.Business.Guvenlik;
 using AkilliCiftlik.Business.Services;
 using AkilliCiftlik.Entities.Concrete;
 using AkilliCiftlik.UI.Ortak;
@@ -5,7 +6,7 @@ using DevExpress.XtraEditors;
 
 namespace AkilliCiftlik.UI.Formlar;
 
-public class MusteriListeFormu() : ListeFormuBase("Müşteriler")
+public class MusteriListeFormu() : ListeFormuBase("Müşteriler", Modul.Musteriler)
 {
     private readonly MusteriServisi _servis = new();
 

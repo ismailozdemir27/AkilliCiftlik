@@ -58,11 +58,11 @@ public static class Tema
     public static Color? RozetRengi(string metin) => metin switch
     {
         "Aktif" or "Aşı" or "Nakit" or "Yem" => Yesil,
-        "Satışta" or "Muayene" or "Havale / EFT" or "Elektrik / Su" => Mavi,
+        "Satışta" or "Veteriner" or "Muayene" or "Havale / EFT" or "Elektrik / Su" => Mavi,
         "Tedavi" or "Vadeli" or "Nakliye" => Turuncu,
         "Öldü" or "Ameliyat" or "İptal Edildi" => Kirmizi,
-        "Satıldı" or "Diğer" => Gri,
-        "Kredi Kartı" or "İşçilik" or "Bakım / Malzeme" => Mor,
+        "Satıldı" or "Diğer" or "Çiftlik Çalışanı" => Gri,
+        "Kredi Kartı" or "Yönetici" or "İşçilik" or "Bakım / Malzeme" => Mor,
         _ => null
     };
 }

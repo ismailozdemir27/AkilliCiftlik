@@ -103,6 +103,19 @@ public class GiderDogrulayici : DogrulayiciBase<Gider>
     }
 }
 
+public class KullaniciDogrulayici : DogrulayiciBase<Kullanici>
+{
+    private static readonly Regex AdDeseni = new(@"^[a-z0-9._]{3,30}$", RegexOptions.Compiled);
+
+    protected override void KurallariUygula(Kullanici x, List<string> h)
+    {
+        Zorunlu(x.AdSoyad, "Ad soyad", h);
+        EnFazla(x.AdSoyad, 100, "Ad soyad", h);
+        if (!AdDeseni.IsMatch(x.KullaniciAdi))
+            h.Add("Kullanıcı adı 3-30 karakter olmalı; yalnızca İngilizce harf, rakam, nokta ve alt çizgi içermelidir.");
+    }
+}
+
 public class SatisDogrulayici : DogrulayiciBase<Satis>
 {
     protected override void KurallariUygula(Satis x, List<string> h)

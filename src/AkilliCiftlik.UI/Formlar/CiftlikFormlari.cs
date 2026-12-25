@@ -1,3 +1,4 @@
+using AkilliCiftlik.Business.Guvenlik;
 using AkilliCiftlik.Business.Services;
 using AkilliCiftlik.Entities.Concrete;
 using AkilliCiftlik.UI.Ortak;
@@ -5,7 +6,7 @@ using DevExpress.XtraEditors;
 
 namespace AkilliCiftlik.UI.Formlar;
 
-public class CiftlikListeFormu() : ListeFormuBase("Çiftlikler")
+public class CiftlikListeFormu() : ListeFormuBase("Çiftlikler", Modul.Ciftlikler)
 {
     private readonly CiftlikServisi _servis = new();
 

@@ -1,4 +1,5 @@
 using AkilliCiftlik.Business.Degerleme;
+using AkilliCiftlik.Business.Guvenlik;
 using AkilliCiftlik.Business.Services;
 using AkilliCiftlik.Business.YapayZeka;
 using AkilliCiftlik.Entities.Concrete;
@@ -8,7 +9,7 @@ using DevExpress.XtraEditors;
 
 namespace AkilliCiftlik.UI.Formlar;
 
-public class IlanListeFormu() : ListeFormuBase("Pazar İlanları")
+public class IlanListeFormu() : ListeFormuBase("Pazar İlanları", Modul.Ilanlar)
 {
     private readonly IlanServisi _servis = new();
 

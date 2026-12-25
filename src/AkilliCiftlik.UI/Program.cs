@@ -1,5 +1,7 @@
 using System.Globalization;
+using AkilliCiftlik.Business.Services;
 using AkilliCiftlik.DataAccess.Context;
+using AkilliCiftlik.UI.Formlar;
 using AkilliCiftlik.UI.Ortak;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,7 +26,27 @@ internal static class Program
 
         if (!VeritabaniniHazirla()) return;
 
-        Application.Run(new AnaForm());
+        // Çıkış yapılırsa tekrar giriş ekranına dönülür; pencere kapatılırsa uygulama biter.
+        while (GirisYapildi())
+        {
+            using var anaForm = new AnaForm();
+            Application.Run(anaForm);
+            if (!anaForm.OturumKapatildi) break;
+        }
+    }
+
+    private static bool GirisYapildi()
+    {
+        try
+        {
+            using GirisFormuBase form = new KullaniciServisi().HicKullaniciYok() ? new IlkKurulumFormu() : new GirisFormu();
+            return form.ShowDialog() == DialogResult.OK;
+        }
+        catch (Exception ex)
+        {
+            Mesaj.Hata(ex);
+            return false;
+        }
     }
 
     /// <summary>Veritabanı yoksa oluşturur, varsa bekleyen migration'ları uygular.</summary>

@@ -50,6 +50,13 @@ public enum GiderTuru
     [Display(Name = "Diğer")] Diger = 6
 }
 
+public enum KullaniciRolu
+{
+    [Display(Name = "Yönetici")] Yonetici = 1,
+    [Display(Name = "Veteriner")] Veteriner = 2,
+    [Display(Name = "Çiftlik Çalışanı")] Calisan = 3
+}
+
 public enum OdemeTuru
 {
     [Display(Name = "Nakit")] Nakit = 1,

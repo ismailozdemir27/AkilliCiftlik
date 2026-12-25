@@ -1,3 +1,4 @@
+using AkilliCiftlik.Business.Guvenlik;
 using AkilliCiftlik.Business.Services;
 using AkilliCiftlik.Entities.Concrete;
 using AkilliCiftlik.Entities.Enums;
@@ -12,7 +13,7 @@ public class SatisListeFormu : ListeFormuBase
 {
     private readonly SatisServisi _servis = new();
 
-    public SatisListeFormu() : base("Satışlar") =>
+    public SatisListeFormu() : base("Satışlar", Modul.Satislar) =>
         ButonEkle("Sözleşme", Ikon.Belge, () => BelgeGoster(id => new SatisSozlesmesi(_servis.Getir(id)!)));
 
     protected override object VeriGetir() => _servis.Listele().OrderByDescending(x => x.SatisTarihi).ToList();
