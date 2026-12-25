@@ -17,6 +17,7 @@ public class KullaniciListeFormu() : ListeFormuBase("Kullanıcılar", Modul.Kull
     {
         OrtakAlanlariGizle();
         if (Sutun(nameof(Kullanici.SifreOzeti)) is { } ozet) Gorunum.Columns.Remove(ozet);
+        if (Sutun(nameof(Kullanici.KurtarmaOzeti)) is { } kurtarma) Gorunum.Columns.Remove(kurtarma);
         Baslik(nameof(Kullanici.KullaniciAdi), "Kullanıcı Adı");
         Baslik(nameof(Kullanici.AdSoyad), "Ad Soyad");
         Baslik(nameof(Kullanici.AktifMi), "Aktif");

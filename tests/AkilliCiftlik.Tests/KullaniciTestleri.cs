@@ -93,6 +93,44 @@ public class KullaniciServisiTestleri : VeritabaniTesti
     }
 
     [Fact]
+    public void SifreSifirla_KurtarmaKoduBirKezKullanilir()
+    {
+        var k = Ekle("yonetici", KullaniciRolu.Yonetici);
+        var kod = _servis.KurtarmaKoduOlustur(k.Id);
+        var yeniSifre = Guid.NewGuid().ToString();
+
+        Assert.Throws<IsKuraliException>(() => _servis.SifreSifirla("yonetici", "AAAA-AAAA-AAAA", yeniSifre));
+        Assert.Throws<IsKuraliException>(() => _servis.SifreSifirla("yonetici", kod, "kisa"));
+        _servis.SifreSifirla("yonetici", kod.ToLowerInvariant().Replace("-", " "), yeniSifre);
+
+        Assert.Equal(k.Id, _servis.GirisYap("yonetici", yeniSifre).Id);
+        Assert.Throws<IsKuraliException>(() => _servis.GirisYap("yonetici", _sifre));
+        Assert.Throws<IsKuraliException>(() => _servis.SifreSifirla("yonetici", kod, _sifre));
+    }
+
+    [Fact]
+    public void SifreSifirla_KoduOlmayanVePasifKullaniciReddedilir()
+    {
+        Ekle("yonetici", KullaniciRolu.Yonetici);
+        var k = Ekle("calisan", KullaniciRolu.Calisan);
+        Assert.Throws<IsKuraliException>(() => _servis.SifreSifirla("calisan", "", _sifre));
+
+        var kod = _servis.KurtarmaKoduOlustur(k.Id);
+        k.AktifMi = false;
+        _servis.Kaydet(k, null);
+        Assert.Throws<IsKuraliException>(() => _servis.SifreSifirla("calisan", kod, _sifre));
+    }
+
+    [Fact]
+    public void Kaydet_KullaniciDuzenlenirseKurtarmaKoduKorunur()
+    {
+        var k = Ekle("yonetici", KullaniciRolu.Yonetici);
+        var kod = _servis.KurtarmaKoduOlustur(k.Id);
+        _servis.Kaydet(new Kullanici { Id = k.Id, KullaniciAdi = "yonetici", AdSoyad = "Yeni Ad", Rol = KullaniciRolu.Yonetici }, null);
+        Assert.Equal("Yeni Ad", _servis.SifreSifirla("yonetici", kod, _sifre).AdSoyad);
+    }
+
+    [Fact]
     public void Listele_SifreOzetiniDisariVermez()
     {
         Ekle("yonetici", KullaniciRolu.Yonetici);

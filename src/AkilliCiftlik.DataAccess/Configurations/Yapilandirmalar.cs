@@ -137,5 +137,6 @@ public class KullaniciYapilandirma : IEntityTypeConfiguration<Kullanici>
         b.HasIndex(x => x.KullaniciAdi).IsUnique();
         b.Property(x => x.AdSoyad).HasMaxLength(100).IsRequired();
         b.Property(x => x.SifreOzeti).HasMaxLength(200).IsRequired();
+        b.Property(x => x.KurtarmaOzeti).HasMaxLength(200);
     }
 }

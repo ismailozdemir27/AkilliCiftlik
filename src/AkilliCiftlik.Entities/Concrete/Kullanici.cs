@@ -9,6 +9,10 @@ public class Kullanici : BaseEntity
     public string KullaniciAdi { get; set; } = string.Empty;
     public string AdSoyad { get; set; } = string.Empty;
     public string SifreOzeti { get; set; } = string.Empty;
+
+    /// <summary>Şifre unutulunca kullanılan kodun özeti. Boşsa ilk girişte yeni kod üretilir.</summary>
+    public string? KurtarmaOzeti { get; set; }
+
     public KullaniciRolu Rol { get; set; } = KullaniciRolu.Calisan;
     public bool AktifMi { get; set; } = true;
 

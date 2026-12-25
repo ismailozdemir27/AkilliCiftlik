@@ -1282,6 +1282,10 @@ namespace AkilliCiftlik.DataAccess.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("KurtarmaOzeti")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("OlusturmaTarihi")
                         .HasColumnType("TEXT");
 

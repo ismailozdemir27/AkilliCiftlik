@@ -102,6 +102,7 @@ erDiagram
         string KullaniciAdi UK
         string AdSoyad
         string SifreOzeti
+        string KurtarmaOzeti
         int Rol
         bool AktifMi
     }

@@ -14,7 +14,7 @@ public class KullaniciServisi() : ServisBase<Kullanici>(new KullaniciDogrulayici
     public override List<Kullanici> Listele()
     {
         var liste = Repo.Listele();
-        liste.ForEach(k => k.SifreOzeti = "");
+        liste.ForEach(k => { k.SifreOzeti = ""; k.KurtarmaOzeti = null; });
         return liste;
     }
 
@@ -31,9 +31,7 @@ public class KullaniciServisi() : ServisBase<Kullanici>(new KullaniciDogrulayici
         }
         else
         {
-            if (yeniSifre.Length < EnAzSifreUzunlugu)
-                throw new IsKuraliException($"Şifre en az {EnAzSifreUzunlugu} karakter olmalıdır.");
-            kullanici.SifreOzeti = SifreOzetleyici.Ozetle(yeniSifre);
+            kullanici.SifreOzeti = YeniSifreOzeti(yeniSifre);
         }
         Kaydet(kullanici);
     }
@@ -48,6 +46,34 @@ public class KullaniciServisi() : ServisBase<Kullanici>(new KullaniciDogrulayici
         return kullanici;
     }
 
+    /// <summary>Kullanıcıya yeni kurtarma kodu verir. Kod yalnızca burada döner; veritabanında özeti saklanır.</summary>
+    public string KurtarmaKoduOlustur(int kullaniciId)
+    {
+        var kullanici = Repo.Getir(kullaniciId) ?? throw new IsKuraliException("Kullanıcı bulunamadı.");
+        var kod = KurtarmaKodu.Uret();
+        kullanici.KurtarmaOzeti = SifreOzetleyici.Ozetle(KurtarmaKodu.Sadelestir(kod));
+        Kaydet(kullanici);
+        return kod;
+    }
+
+    /// <summary>Kurtarma kodu doğruysa yeni şifreyi kaydeder. Kullanılan kod geçersiz olur.</summary>
+    public Kullanici SifreSifirla(string kullaniciAdi, string kurtarmaKodu, string yeniSifre)
+    {
+        var ad = Sadelestir(kullaniciAdi);
+        var kullanici = Repo.Listele(k => k.KullaniciAdi == ad).SingleOrDefault();
+        if (kullanici is not { AktifMi: true, KurtarmaOzeti.Length: > 0 } ||
+            !SifreOzetleyici.Dogrula(KurtarmaKodu.Sadelestir(kurtarmaKodu), kullanici.KurtarmaOzeti))
+            throw new IsKuraliException("Kullanıcı adı veya kurtarma kodu hatalı.");
+        kullanici.SifreOzeti = YeniSifreOzeti(yeniSifre);
+        kullanici.KurtarmaOzeti = "";
+        Kaydet(kullanici);
+        return kullanici;
+    }
+
+    private static string YeniSifreOzeti(string sifre) => sifre.Length >= EnAzSifreUzunlugu
+        ? SifreOzetleyici.Ozetle(sifre)
+        : throw new IsKuraliException($"Şifre en az {EnAzSifreUzunlugu} karakter olmalıdır.");
+
     protected override void EklemedenOnce(Kullanici k)
     {
         if (k.SifreOzeti.Length == 0) throw new IsKuraliException("Yeni kullanıcı için şifre girilmelidir.");
@@ -59,6 +85,7 @@ public class KullaniciServisi() : ServisBase<Kullanici>(new KullaniciDogrulayici
         AdBenzersizMi(k);
         var eski = Repo.Getir(k.Id) ?? throw new IsKuraliException("Kullanıcı bulunamadı.");
         if (k.SifreOzeti.Length == 0) k.SifreOzeti = eski.SifreOzeti;
+        k.KurtarmaOzeti ??= eski.KurtarmaOzeti; // düzenleme formu bu alanı bilmez, kod kaybolmasın
         if (k is not { AktifMi: true, Rol: KullaniciRolu.Yonetici }) SonYoneticiMi(eski);
     }
 

@@ -34,6 +34,7 @@ public abstract class GirisFormuBase : XtraForm
         Tema.AnaButon(buton);
         buton.Click += (_, _) => Onayla();
         SatirEkle(buton, 58);
+        AltAlaniOlustur();
         AcceptButton = buton;
 
         Controls.Add(_alanlar);
@@ -41,6 +42,17 @@ public abstract class GirisFormuBase : XtraForm
     }
 
     protected abstract void AlanlariOlustur();
+
+    /// <summary>Butonun altına bağlantı eklemek isteyen formlar için.</summary>
+    protected virtual void AltAlaniOlustur() { }
+
+    protected void BaglantiEkle(string metin, Action tiklandi)
+    {
+        var baglanti = new HyperlinkLabelControl { Text = metin, Anchor = AnchorStyles.None };
+        baglanti.Appearance.Font = new Font("Segoe UI", 10f);
+        baglanti.Click += (_, _) => tiklandi();
+        SatirEkle(baglanti, 36);
+    }
 
     /// <summary>Girişi veya kaydı yapar, oturumu açılacak kullanıcıyı döndürür.</summary>
     protected abstract Kullanici KullaniciyiBelirle();
@@ -60,7 +72,13 @@ public abstract class GirisFormuBase : XtraForm
         UseWaitCursor = true;
         try
         {
-            Oturum.Baslat(KullaniciyiBelirle());
+            var kullanici = KullaniciyiBelirle();
+            if (string.IsNullOrEmpty(kullanici.KurtarmaOzeti))
+            {
+                using var kodFormu = new KurtarmaKoduFormu(new KullaniciServisi().KurtarmaKoduOlustur(kullanici.Id));
+                kodFormu.ShowDialog(this);
+            }
+            Oturum.Baslat(kullanici);
             DialogResult = DialogResult.OK;
         }
         catch (Exception ex) { Mesaj.Hata(ex); }
@@ -117,6 +135,12 @@ public class GirisFormu() : GirisFormuBase("Hoş geldiniz", "Devam etmek için g
         _sifre = AlanEkle("Şifre", sifre: true);
     }
 
+    protected override void AltAlaniOlustur() => BaglantiEkle("Şifremi unuttum", () =>
+    {
+        using var form = new SifremiUnuttumFormu(_kullaniciAdi.Text);
+        if (form.ShowDialog(this) == DialogResult.OK) DialogResult = DialogResult.OK; // oturum orada açıldı
+    });
+
     protected override Kullanici KullaniciyiBelirle()
     {
         try { return new KullaniciServisi().GirisYap(_kullaniciAdi.Text, _sifre.Text); }
@@ -126,6 +150,68 @@ public class GirisFormu() : GirisFormuBase("Hoş geldiniz", "Devam etmek için g
             _sifre.Focus();
             throw;
         }
+    }
+}
+
+/// <summary>Kurtarma koduyla yeni şifre belirler ve oturumu açar.</summary>
+public class SifremiUnuttumFormu : GirisFormuBase
+{
+    private TextEdit _kullaniciAdi = null!, _kod = null!, _sifre = null!, _sifreTekrar = null!;
+
+    public SifremiUnuttumFormu(string kullaniciAdi) : base("Şifremi unuttum",
+        "Kodunuz yoksa yöneticinizden yeni şifre isteyin.", "Şifreyi Değiştir", 550) =>
+        _kullaniciAdi.Text = kullaniciAdi;
+
+    protected override void AlanlariOlustur()
+    {
+        _kullaniciAdi = AlanEkle("Kullanıcı adı");
+        _kod = AlanEkle("Kurtarma kodu (XXXX-XXXX-XXXX)");
+        _sifre = AlanEkle($"Yeni şifre (en az {KullaniciServisi.EnAzSifreUzunlugu} karakter)", sifre: true);
+        _sifreTekrar = AlanEkle("Yeni şifre (tekrar)", sifre: true);
+    }
+
+    protected override Kullanici KullaniciyiBelirle()
+    {
+        if (_sifre.Text != _sifreTekrar.Text)
+            throw new Business.Exceptions.IsKuraliException("Girdiğiniz iki şifre aynı değil.");
+        return new KullaniciServisi().SifreSifirla(_kullaniciAdi.Text, _kod.Text, _sifre.Text);
+    }
+}
+
+/// <summary>Yeni üretilen kurtarma kodunu bir kez gösterir.</summary>
+public class KurtarmaKoduFormu : XtraForm
+{
+    public KurtarmaKoduFormu(string kod)
+    {
+        Text = "Kurtarma kodunuz";
+        ClientSize = new Size(500, 250);
+        StartPosition = FormStartPosition.CenterParent;
+        FormBorderStyle = FormBorderStyle.FixedDialog;
+        MaximizeBox = MinimizeBox = false;
+
+        var aciklama = new LabelControl
+        {
+            Text = "Şifrenizi unutursanız bu kodla yeni şifre belirleyebilirsiniz.\nKodu bir yere not edin; tekrar gösterilmeyecek.",
+            Bounds = new Rectangle(28, 22, 444, 54), AutoSizeMode = LabelAutoSizeMode.None
+        };
+        aciklama.Appearance.Font = new Font("Segoe UI", 10f);
+        aciklama.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
+
+        var kutu = new TextEdit { Text = kod, Bounds = new Rectangle(28, 90, 444, 60) };
+        kutu.Properties.ReadOnly = true;
+        kutu.Properties.Appearance.Font = new Font("Consolas", 20f, FontStyle.Bold);
+        kutu.Properties.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+
+        var kopyala = new SimpleButton { Text = "Kopyala", Bounds = new Rectangle(28, 180, 130, 42) };
+        kopyala.Click += (_, _) =>
+        {
+            try { Clipboard.SetText(kod); kopyala.Text = "Kopyalandı"; }
+            catch (Exception ex) { Mesaj.Hata(ex); }
+        };
+        var tamam = new SimpleButton { Text = "Not aldım, devam et", Bounds = new Rectangle(272, 180, 200, 42), DialogResult = DialogResult.OK };
+        Tema.AnaButon(tamam);
+        Controls.AddRange([aciklama, kutu, kopyala, tamam]);
+        ActiveControl = kopyala; // Enter'a basılı kalınca pencere kod okunmadan kapanmasın
     }
 }
 

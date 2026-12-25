@@ -32,6 +32,9 @@ bir Windows masaüstü uygulamasıdır.
 Hazır kullanıcı veya şifre yoktur: ilk açılışta yönetici hesabını siz oluşturursunuz.
 Şifreler veritabanında tuzlanmış PBKDF2 özeti olarak saklanır.
 
+**Şifremi unuttum:** Her kullanıcıya ilk girişinde bir kurtarma kodu gösterilir. Giriş ekranındaki bağlantıdan bu kodla yeni şifre
+belirlenir; kod tek kullanımlıktır, ardından yenisi verilir. Kodu olmayan kullanıcıya yönetici yeni şifre verebilir.
+
 ### Yapay zeka özellikleri
 1. **Çiftlik Asistanı:** Doğal dille soru-cevap. Veritabanındaki güncel kayıtlar her soruda bağlam olarak gönderilir
    ("Yaklaşan aşılar hangileri?", "Süt verimi düşen hayvan var mı?").
