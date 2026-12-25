@@ -183,6 +183,10 @@ public class SatisServisi() : ServisBase<Satis>(new SatisDogrulayici())
 {
     public override List<Satis> Listele() => Repo.Listele(null, x => x.Ilan!.Hayvan!.Irk, x => x.Musteri);
 
+    /// <summary>Satış sözleşmesi için gereken tüm ilişkilerle birlikte getirir.</summary>
+    public override Satis? Getir(int id) =>
+        Repo.Getir(id, x => x.Musteri, x => x.Ilan!.Hayvan!.Irk!.Tur, x => x.Ilan!.Hayvan!.Ciftlik);
+
     protected override void EklemedenOnce(Satis s)
     {
         var ilan = new EfRepository<Ilan>().Getir(s.IlanId) ?? throw new IsKuraliException("İlan bulunamadı.");

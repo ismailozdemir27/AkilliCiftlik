@@ -2,14 +2,18 @@ using AkilliCiftlik.Business.Services;
 using AkilliCiftlik.Entities.Concrete;
 using AkilliCiftlik.Entities.Enums;
 using AkilliCiftlik.UI.Ortak;
+using AkilliCiftlik.UI.Raporlar;
 using DevExpress.Data;
 using DevExpress.XtraEditors;
 
 namespace AkilliCiftlik.UI.Formlar;
 
-public class SatisListeFormu() : ListeFormuBase("Satışlar")
+public class SatisListeFormu : ListeFormuBase
 {
     private readonly SatisServisi _servis = new();
+
+    public SatisListeFormu() : base("Satışlar") =>
+        ButonEkle("Sözleşme", Ikon.Belge, () => BelgeGoster(id => new SatisSozlesmesi(_servis.Getir(id)!)));
 
     protected override object VeriGetir() => _servis.Listele().OrderByDescending(x => x.SatisTarihi).ToList();
 

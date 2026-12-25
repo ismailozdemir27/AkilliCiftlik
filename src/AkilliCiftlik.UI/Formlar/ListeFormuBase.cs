@@ -149,6 +149,18 @@ public abstract class ListeFormuBase : XtraForm, IYenilenebilir
 
     protected BaseEntity? SeciliKayit => Gorunum.GetFocusedRow() as BaseEntity;
 
+    /// <summary>Seçili kaydın belgesini önizlemede açar (sözleşme, kimlik kartı gibi).</summary>
+    protected void BelgeGoster(Func<int, Raporlar.BelgeBase> belgeOlustur)
+    {
+        if (SeciliKayit is not { } kayit)
+        {
+            Mesaj.Uyari("Lütfen listeden bir kayıt seçin.");
+            return;
+        }
+        using var belge = belgeOlustur(kayit.Id);
+        belge.Goster();
+    }
+
     private void YeniTiklandi()
     {
         if (DuzenlemeFormuAc(null)) Yenile();

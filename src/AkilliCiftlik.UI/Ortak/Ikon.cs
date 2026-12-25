@@ -30,5 +30,6 @@ public static class Ikon
     public static SvgImage? Gosterge => Getir("business objects/bo_dashboard.svg");
     public static SvgImage? Fikir => Getir("icon builder/business_idea.svg");
     public static SvgImage? Hesap => Getir("icon builder/business_calculator.svg");
+    public static SvgImage? Belge => Getir("export/exporttopdf.svg");
     public static SvgImage? Yazdir => Getir("icon builder/actions_print.svg");
 }

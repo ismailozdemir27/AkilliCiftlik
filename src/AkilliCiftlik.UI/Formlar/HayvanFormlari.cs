@@ -3,6 +3,7 @@ using AkilliCiftlik.Business.Services;
 using AkilliCiftlik.Entities.Concrete;
 using AkilliCiftlik.Entities.Enums;
 using AkilliCiftlik.UI.Ortak;
+using AkilliCiftlik.UI.Raporlar;
 using DevExpress.Data;
 using DevExpress.XtraEditors;
 
@@ -20,6 +21,8 @@ public class HayvanListeFormu : ListeFormuBase
             if (e.Column.FieldName == "TahminiDeger" && e.IsGetData && e.Row is Hayvan h)
                 e.Value = DegerHesaplayiciFabrikasi.TahminiDeger(h);
         };
+        ButonEkle("Kimlik Kartı", Ikon.Belge, () => BelgeGoster(id =>
+            new HayvanKimlikKarti(_servis.Getir(id)!, new SaglikKaydiServisi().HayvaninKayitlari(id)))).Width = 145;
     }
 
     protected override object VeriGetir() => _servis.Listele();
