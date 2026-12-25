@@ -15,6 +15,8 @@ erDiagram
     HAYVANLAR ||--o{ ILANLAR : "satışa çıkar"
     ILANLAR ||--o| SATISLAR : "sonuçlanır"
     MUSTERILER ||--o{ SATISLAR : "satın alır"
+    CIFTLIKLER ||--o{ GIDERLER : "harcar"
+    HAYVANLAR |o--o{ GIDERLER : "isteğe bağlı"
 
     TURLER {
         int Id PK
@@ -86,6 +88,23 @@ erDiagram
         decimal SatisFiyati
         int OdemeTuru
     }
+    GIDERLER {
+        int Id PK
+        int CiftlikId FK
+        int HayvanId FK
+        int Tur
+        date Tarih
+        decimal Tutar
+        string Aciklama
+    }
+    KULLANICILAR {
+        int Id PK
+        string KullaniciAdi UK
+        string AdSoyad
+        string SifreOzeti
+        int Rol
+        bool AktifMi
+    }
 ```
 
 - `HAYVANLAR.KupeNo` ve `SUT_KAYITLARI (HayvanId, Tarih)` benzersizdir.
@@ -138,6 +157,8 @@ classDiagram
     BaseEntity <|-- Ilan
     BaseEntity <|-- Musteri
     BaseEntity <|-- Satis
+    BaseEntity <|-- Gider
+    BaseEntity <|-- Kullanici
 ```
 
 ## Sınıflar: servisler ve veri erişimi
@@ -184,10 +205,11 @@ classDiagram
     ServisBase~T~ <|-- HayvanServisi
     ServisBase~T~ <|-- IlanServisi
     ServisBase~T~ <|-- SatisServisi
+    ServisBase~T~ <|-- KullaniciServisi
     DogrulayiciBase~T~ <|-- HayvanDogrulayici
 ```
 
-Çiftlik, müşteri, sağlık ve süt servisleriyle diğer doğrulayıcılar da aynı atalardan türer; sade kalması için çizilmemiştir.
+Çiftlik, müşteri, sağlık, süt ve gider servisleriyle diğer doğrulayıcılar da aynı atalardan türer; sade kalması için çizilmemiştir.
 
 ## Sınıflar: çok biçimlilik örnekleri
 

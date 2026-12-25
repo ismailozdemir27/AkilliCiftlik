@@ -17,7 +17,20 @@ bir Windows masaüstü uygulamasıdır.
 | Pazar İlanları | İlan oluşturma, tahmini değerden fiyat önerisi |
 | Satışlar | Satış yapılınca ilan ve hayvan otomatik olarak "Satıldı" olur |
 | Müşteriler, Çiftlikler | Tanım ekranları |
+| Giderler, Kâr / Zarar | Yem, işçilik gibi masraflar; seçilen dönemin gelir, gider ve net kârı, hayvan bazında sonuç |
+| Belgeler | Satış sözleşmesi ve QR kodlu hayvan kimlik kartı; PDF'e aktarma ve yazdırma |
+| Giriş ve roller | Şifreli giriş; her rol yalnızca yetkili olduğu ekranları görür |
 | Tüm listeler | Arama, gruplama, sıralama, Excel'e aktarma, yazdırma/önizleme |
+
+### Roller
+| Rol | Görebildiği ekranlar |
+|---|---|
+| Yönetici | Tüm ekranlar ve kullanıcı yönetimi |
+| Veteriner | Sağlık kayıtları, sağlık danışmanı; hayvanlar ve süt üretimi (salt okunur) |
+| Çiftlik Çalışanı | Hayvanlar, süt üretimi, giderler |
+
+Hazır kullanıcı veya şifre yoktur: ilk açılışta yönetici hesabını siz oluşturursunuz.
+Şifreler veritabanında tuzlanmış PBKDF2 özeti olarak saklanır.
 
 ### Yapay zeka özellikleri
 1. **Çiftlik Asistanı:** Doğal dille soru-cevap. Veritabanındaki güncel kayıtlar her soruda bağlam olarak gönderilir
@@ -34,11 +47,12 @@ Sağlayıcı olarak **Google Gemini** (ücretsiz API anahtarı) ya da yerel **Ol
 | ![Hayvanlar](docs/ekranlar/hayvanlar.png) Hayvanlar | ![Sağlık kayıtları](docs/ekranlar/saglik-kayitlari.png) Sağlık kayıtları |
 | ![Süt üretimi](docs/ekranlar/sut-uretimi.png) Süt üretimi | ![Pazar ilanları](docs/ekranlar/pazar-ilanlari.png) Pazar ilanları |
 | ![Satışlar](docs/ekranlar/satislar.png) Satışlar | ![Çiftlik asistanı](docs/ekranlar/asistan.png) Çiftlik asistanı |
-| ![Koyu tema](docs/ekranlar/koyu-tema.png) Koyu tema | |
+| ![Kâr / zarar](docs/ekranlar/kar-zarar.png) Kâr / zarar | ![Koyu tema](docs/ekranlar/koyu-tema.png) Koyu tema |
+| ![Giriş](docs/ekranlar/giris.png) Giriş | ![Hayvan kimlik kartı](docs/ekranlar/kimlik-karti.png) Hayvan kimlik kartı |
 
 ## Kullanılan teknolojiler
 - C# / .NET 10, Windows Forms, Visual Studio 2026
-- DevExpress WinForms 26.1: AccordionControl (menü), GridControl, LayoutControl, ChartControl, editörler, yazdırma
+- DevExpress WinForms 26.1: AccordionControl (menü), GridControl, LayoutControl, ChartControl, XtraReports (belgeler), editörler, yazdırma
 - Entity Framework Core 10 + SQLite (Code-First, migration)
 - Google Gemini REST API / Ollama (HttpClient)
 - Menü ikonları: Google Material Icons (Apache 2.0)
@@ -47,14 +61,14 @@ Sağlayıcı olarak **Google Gemini** (ücretsiz API anahtarı) ya da yerel **Ol
 ```
 AkilliCiftlik.Entities    → Varlık sınıfları, enumlar (BaseEntity soyut sınıfı)
 AkilliCiftlik.DataAccess  → DbContext, Fluent API yapılandırmaları, IRepository<T> / EfRepository<T>, migration
-AkilliCiftlik.Business    → Doğrulayıcılar, servisler (iş kuralları), değer hesaplayıcılar, yapay zeka servisleri
-AkilliCiftlik.UI          → DevExpress formları (ListeFormuBase / DuzenleFormuBase soyut formları)
+AkilliCiftlik.Business    → Doğrulayıcılar, servisler (iş kuralları), değer hesaplayıcılar, kâr/zarar, yetkiler, yapay zeka servisleri
+AkilliCiftlik.UI          → DevExpress formları (ListeFormuBase / DuzenleFormuBase soyut formları) ve raporlar (BelgeBase)
 ```
 
 ### Kullanılan OOP kavramları
 | Kavram | Nerede |
 |---|---|
-| Soyut sınıf + kalıtım | `BaseEntity`, `ServisBase<T>`, `DogrulayiciBase<T>`, `DegerHesaplayici`, `HttpYapayZekaServisi`, `ListeFormuBase`, `DuzenleFormuBase` |
+| Soyut sınıf + kalıtım | `BaseEntity`, `ServisBase<T>`, `DogrulayiciBase<T>`, `DegerHesaplayici`, `HttpYapayZekaServisi`, `ListeFormuBase`, `DuzenleFormuBase`, `BelgeBase`, `GirisFormuBase` |
 | Arayüz (interface) | `IRepository<T>`, `IServis<T>`, `IDogrulayici<T>`, `IYapayZekaServisi` |
 | Çok biçimlilik (override) | `GorunenAd`, servislerin `EklemedenOnce/SilmedenOnce` kancaları, `BuyukbasDegerHesaplayici` / `KanatliDegerHesaplayici`, `GeminiServisi` / `OllamaServisi`, `SaveChanges` |
 | Kapsülleme | Ağırlık/fiyat/süt miktarı setter'larında doğrulama, `protected` üyeler |
@@ -64,7 +78,7 @@ AkilliCiftlik.UI          → DevExpress formları (ListeFormuBase / DuzenleForm
 | Tasarım desenleri | Repository, Strategy + Factory (değer hesaplama, yapay zeka sağlayıcısı), Template Method (doğrulama, formlar) |
 
 ## Veritabanı
-9 ilişkili tablo: `Ciftlikler`, `Turler`, `Irklar`, `Hayvanlar`, `SaglikKayitlari`, `SutKayitlari`, `Musteriler`, `Ilanlar`, `Satislar`.
+11 tablo: `Ciftlikler`, `Turler`, `Irklar`, `Hayvanlar`, `SaglikKayitlari`, `SutKayitlari`, `Musteriler`, `Ilanlar`, `Satislar`, `Giderler` (çiftliğe, isteğe bağlı olarak hayvana bağlı), `Kullanicilar`.
 
 ```
 Tur 1──* Irk 1──* Hayvan *──1 Ciftlik
@@ -84,6 +98,7 @@ Ayrıntılı ER ve sınıf (UML) diyagramları: [docs/diyagramlar.md](docs/diyag
    `ApiAnahtari` alanına yazın. (Alternatif: `"Saglayici": "Ollama"` ve `"Model": "llama3.2"`.)
 5. `AkilliCiftlik.UI` projesini başlangıç projesi yapıp **F5** ile çalıştırın.
    Veritabanı (`AkilliCiftlik.db`) ilk çalıştırmada örnek verilerle otomatik oluşturulur.
+6. Açılan ekranda yönetici hesabınızı oluşturun.
 
 ### Masaüstüne kurma
 `appsettings.json` hazırlandıktan sonra proje klasöründe şu komut uygulamayı `Kullanıcı klasörü\AkilliCiftlik` altına yayınlar
