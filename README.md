@@ -103,6 +103,14 @@ Ayrıntılı ER ve sınıf (UML) diyagramları: [docs/diyagramlar.md](docs/diyag
    Veritabanı (`AkilliCiftlik.db`) ilk çalıştırmada örnek verilerle otomatik oluşturulur.
 6. Açılan ekranda yönetici hesabınızı oluşturun.
 
+### Kurulum dosyası (setup.exe)
+Şu komut tek dosyalık kurulum programını `kurulum/cikti/AkilliCiftlikSetup.exe` olarak üretir. Hedef bilgisayarda .NET veya DevExpress
+kurulu olması gerekmez. Pakete API anahtarı girmez; istenirse kurulum sırasında yazılır.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File kurulum\setup-olustur.ps1
+```
+
 ### Masaüstüne kurma
 `appsettings.json` hazırlandıktan sonra proje klasöründe şu komut uygulamayı `Kullanıcı klasörü\AkilliCiftlik` altına yayınlar
 ve masaüstüne **Akıllı Çiftlik** kısayolunu koyar:
@@ -114,6 +122,9 @@ powershell -ExecutionPolicy Bypass -File kur.ps1
 Kod değişince komutu tekrar çalıştırmak yeterlidir; kurulu uygulamanın veritabanı korunur.
 
 > `appsettings.json` ve veritabanı dosyası `.gitignore` ile repodan hariç tutulur; API anahtarı repoya yüklenmez.
+
+## Proje raporu
+[PDF](docs/rapor/Akilli-Ciftlik-Rapor.pdf) · [Word](docs/rapor/Akilli-Ciftlik-Rapor.docx)
 
 ## Testler
 `tests/AkilliCiftlik.Tests` projesi (xUnit) doğrulama kurallarını, değer hesaplamayı ve servislerdeki iş kurallarını sınar.
