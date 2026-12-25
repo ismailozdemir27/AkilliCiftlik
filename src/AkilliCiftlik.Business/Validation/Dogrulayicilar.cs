@@ -90,6 +90,19 @@ public class IlanDogrulayici : DogrulayiciBase<Ilan>
     }
 }
 
+public class GiderDogrulayici : DogrulayiciBase<Gider>
+{
+    protected override void KurallariUygula(Gider x, List<string> h)
+    {
+        Secilmeli(x.CiftlikId, "Çiftlik", h);
+        EnFazla(x.Aciklama, 250, "Açıklama", h);
+        if (x.Tutar <= 0)
+            h.Add("Tutar sıfırdan büyük olmalıdır.");
+        if (x.Tarih > DateTime.Today)
+            h.Add("Gider tarihi gelecekte olamaz.");
+    }
+}
+
 public class SatisDogrulayici : DogrulayiciBase<Satis>
 {
     protected override void KurallariUygula(Satis x, List<string> h)

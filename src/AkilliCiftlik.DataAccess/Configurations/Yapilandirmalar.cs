@@ -114,3 +114,16 @@ public class SatisYapilandirma : IEntityTypeConfiguration<Satis>
         b.HasOne(x => x.Musteri).WithMany(m => m.Satislar).HasForeignKey(x => x.MusteriId).OnDelete(DeleteBehavior.Restrict);
     }
 }
+
+public class GiderYapilandirma : IEntityTypeConfiguration<Gider>
+{
+    public void Configure(EntityTypeBuilder<Gider> b)
+    {
+        b.ToTable("Giderler");
+        b.Property(x => x.Aciklama).HasMaxLength(250);
+        b.Property(x => x.Tutar).HasPrecision(12, 2);
+        b.HasOne(x => x.Ciftlik).WithMany().HasForeignKey(x => x.CiftlikId).OnDelete(DeleteBehavior.Restrict);
+        // Hayvan isteğe bağlıdır: boşsa gider çiftliğin geneline aittir.
+        b.HasOne(x => x.Hayvan).WithMany().HasForeignKey(x => x.HayvanId).OnDelete(DeleteBehavior.Restrict);
+    }
+}

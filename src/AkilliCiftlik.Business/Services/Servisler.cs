@@ -12,6 +12,8 @@ public class CiftlikServisi() : ServisBase<Ciftlik>(new CiftlikDogrulayici())
     {
         if (new EfRepository<Hayvan>().VarMi(h => h.CiftlikId == id))
             throw new IsKuraliException("Bu çiftliğe kayıtlı hayvanlar var. Önce hayvanları başka çiftliğe taşıyın veya silin.");
+        if (new EfRepository<Gider>().VarMi(g => g.CiftlikId == id))
+            throw new IsKuraliException("Bu çiftliğin gider kayıtları olduğu için silinemez.");
     }
 }
 
@@ -41,6 +43,8 @@ public class HayvanServisi() : ServisBase<Hayvan>(new HayvanDogrulayici())
     {
         if (new EfRepository<Ilan>().VarMi(i => i.HayvanId == id))
             throw new IsKuraliException("Bu hayvanın pazar ilanı var. Satış geçmişi korunmak için silinemez; durumunu 'Satıldı' veya 'Öldü' yapabilirsiniz.");
+        if (new EfRepository<Gider>().VarMi(g => g.HayvanId == id))
+            throw new IsKuraliException("Bu hayvana yazılmış gider kayıtları var. Önce onları silin.");
     }
 
     private void KupeBenzersizMi(Hayvan h)
@@ -77,6 +81,23 @@ public class MusteriServisi() : ServisBase<Musteri>(new MusteriDogrulayici())
     {
         if (new EfRepository<Satis>().VarMi(s => s.MusteriId == id))
             throw new IsKuraliException("Bu müşterinin satış kaydı olduğu için silinemez.");
+    }
+}
+
+public class GiderServisi() : ServisBase<Gider>(new GiderDogrulayici())
+{
+    public override List<Gider> Listele() => Repo.Listele(null, x => x.Ciftlik, x => x.Hayvan);
+
+    protected override void EklemedenOnce(Gider g) => HayvanCiftligeAitMi(g);
+
+    protected override void GuncellemedenOnce(Gider g) => HayvanCiftligeAitMi(g);
+
+    private static void HayvanCiftligeAitMi(Gider g)
+    {
+        if (g.HayvanId is not { } hayvanId) return;
+        var hayvan = new EfRepository<Hayvan>().Getir(hayvanId) ?? throw new IsKuraliException("Hayvan bulunamadı.");
+        if (hayvan.CiftlikId != g.CiftlikId)
+            throw new IsKuraliException("Seçilen hayvan bu çiftliğe kayıtlı değil.");
     }
 }
 

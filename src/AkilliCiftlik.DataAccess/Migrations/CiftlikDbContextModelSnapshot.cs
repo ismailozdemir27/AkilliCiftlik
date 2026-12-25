@@ -85,6 +85,366 @@ namespace AkilliCiftlik.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("AkilliCiftlik.Entities.Concrete.Gider", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Aciklama")
+                        .HasMaxLength(250)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("CiftlikId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("GuncellemeTarihi")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("HayvanId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("OlusturmaTarihi")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("Tarih")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Tur")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("Tutar")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CiftlikId");
+
+                    b.HasIndex("HayvanId");
+
+                    b.ToTable("Giderler", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Aciklama = "Aylık kaba ve kesif yem",
+                            CiftlikId = 1,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 9, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 13500m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Aciklama = "Aylık besi yemi",
+                            CiftlikId = 2,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 9, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 12000m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Aciklama = "Aylık süt yemi",
+                            CiftlikId = 3,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 9, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 17500m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Aciklama = "Sağım ve bakım işçiliği",
+                            CiftlikId = 3,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 2,
+                            Tutar = 16000m
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Aciklama = "Elektrik ve su",
+                            CiftlikId = 1,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 9, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 3,
+                            Tutar = 1450m
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Aciklama = "Elektrik ve su",
+                            CiftlikId = 3,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 9, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 3,
+                            Tutar = 2100m
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Aciklama = "Aylık kaba ve kesif yem",
+                            CiftlikId = 1,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 10, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 13900m
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Aciklama = "Aylık besi yemi",
+                            CiftlikId = 2,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 10, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 12400m
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Aciklama = "Aylık süt yemi",
+                            CiftlikId = 3,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 10, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 17900m
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Aciklama = "Sağım ve bakım işçiliği",
+                            CiftlikId = 3,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 2,
+                            Tutar = 16000m
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Aciklama = "Elektrik ve su",
+                            CiftlikId = 1,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 10, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 3,
+                            Tutar = 1550m
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Aciklama = "Elektrik ve su",
+                            CiftlikId = 3,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 10, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 3,
+                            Tutar = 2200m
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Aciklama = "Aylık kaba ve kesif yem",
+                            CiftlikId = 1,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 11, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 14300m
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Aciklama = "Aylık besi yemi",
+                            CiftlikId = 2,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 11, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 12800m
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Aciklama = "Aylık süt yemi",
+                            CiftlikId = 3,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 11, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 18300m
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Aciklama = "Sağım ve bakım işçiliği",
+                            CiftlikId = 3,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 2,
+                            Tutar = 16000m
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Aciklama = "Elektrik ve su",
+                            CiftlikId = 1,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 11, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 3,
+                            Tutar = 1650m
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Aciklama = "Elektrik ve su",
+                            CiftlikId = 3,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 11, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 3,
+                            Tutar = 2300m
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Aciklama = "Aylık kaba ve kesif yem",
+                            CiftlikId = 1,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 12, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 14700m
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Aciklama = "Aylık besi yemi",
+                            CiftlikId = 2,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 12, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 13200m
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Aciklama = "Aylık süt yemi",
+                            CiftlikId = 3,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 12, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 18700m
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Aciklama = "Sağım ve bakım işçiliği",
+                            CiftlikId = 3,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 2,
+                            Tutar = 16000m
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Aciklama = "Elektrik ve su",
+                            CiftlikId = 1,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 12, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 3,
+                            Tutar = 1750m
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Aciklama = "Elektrik ve su",
+                            CiftlikId = 3,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 12, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 3,
+                            Tutar = 2400m
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Aciklama = "Alıcıya teslim nakliyesi",
+                            CiftlikId = 2,
+                            HayvanId = 20,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 9, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 4,
+                            Tutar = 3500m
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Aciklama = "Besi dönemi ek yem",
+                            CiftlikId = 2,
+                            HayvanId = 21,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 9, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 9800m
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Aciklama = "Alıcıya teslim nakliyesi",
+                            CiftlikId = 2,
+                            HayvanId = 21,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 4,
+                            Tutar = 3200m
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Aciklama = "Tırnak bakımı",
+                            CiftlikId = 1,
+                            HayvanId = 1,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 10, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 5,
+                            Tutar = 850m
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Aciklama = "Tırnak bakımı",
+                            CiftlikId = 1,
+                            HayvanId = 2,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 10, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 5,
+                            Tutar = 850m
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Aciklama = "Tırnak bakımı",
+                            CiftlikId = 3,
+                            HayvanId = 9,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 11, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 5,
+                            Tutar = 900m
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Aciklama = "Besi dönemi ek yem",
+                            CiftlikId = 2,
+                            HayvanId = 13,
+                            OlusturmaTarihi = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tarih = new DateTime(2026, 11, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tur = 1,
+                            Tutar = 6400m
+                        });
+                });
+
             modelBuilder.Entity("AkilliCiftlik.Entities.Concrete.Hayvan", b =>
                 {
                     b.Property<int>("Id")
@@ -4601,6 +4961,24 @@ namespace AkilliCiftlik.DataAccess.Migrations
                             Kategori = 3,
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
+                });
+
+            modelBuilder.Entity("AkilliCiftlik.Entities.Concrete.Gider", b =>
+                {
+                    b.HasOne("AkilliCiftlik.Entities.Concrete.Ciftlik", "Ciftlik")
+                        .WithMany()
+                        .HasForeignKey("CiftlikId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AkilliCiftlik.Entities.Concrete.Hayvan", "Hayvan")
+                        .WithMany()
+                        .HasForeignKey("HayvanId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Ciftlik");
+
+                    b.Navigation("Hayvan");
                 });
 
             modelBuilder.Entity("AkilliCiftlik.Entities.Concrete.Hayvan", b =>

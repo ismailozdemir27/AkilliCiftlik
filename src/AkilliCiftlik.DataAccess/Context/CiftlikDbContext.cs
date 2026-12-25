@@ -21,6 +21,7 @@ public class CiftlikDbContext : DbContext
     public DbSet<Musteri> Musteriler => Set<Musteri>();
     public DbSet<Ilan> Ilanlar => Set<Ilan>();
     public DbSet<Satis> Satislar => Set<Satis>();
+    public DbSet<Gider> Giderler => Set<Gider>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -34,6 +35,7 @@ public class CiftlikDbContext : DbContext
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(CiftlikDbContext).Assembly);
         TohumVeri.Ekle(modelBuilder);
         TohumVeriEk.Ekle(modelBuilder);
+        TohumGider.Ekle(modelBuilder);
     }
 
     /// <summary>Çok biçimlilik (override): kayıt/güncelleme tarihlerini otomatik doldurur.</summary>

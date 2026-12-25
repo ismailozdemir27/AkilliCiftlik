@@ -40,6 +40,16 @@ public enum IlanDurumu
     [Display(Name = "İptal Edildi")] IptalEdildi = 3
 }
 
+public enum GiderTuru
+{
+    [Display(Name = "Yem")] Yem = 1,
+    [Display(Name = "İşçilik")] Iscilik = 2,
+    [Display(Name = "Elektrik / Su")] Enerji = 3,
+    [Display(Name = "Nakliye")] Nakliye = 4,
+    [Display(Name = "Bakım / Malzeme")] Bakim = 5,
+    [Display(Name = "Diğer")] Diger = 6
+}
+
 public enum OdemeTuru
 {
     [Display(Name = "Nakit")] Nakit = 1,

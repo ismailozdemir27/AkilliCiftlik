@@ -57,12 +57,12 @@ public static class Tema
     /// <summary>Durum metinlerinin rozet rengi.</summary>
     public static Color? RozetRengi(string metin) => metin switch
     {
-        "Aktif" or "Aşı" or "Nakit" => Yesil,
-        "Satışta" or "Muayene" or "Havale / EFT" => Mavi,
-        "Tedavi" or "Vadeli" => Turuncu,
+        "Aktif" or "Aşı" or "Nakit" or "Yem" => Yesil,
+        "Satışta" or "Muayene" or "Havale / EFT" or "Elektrik / Su" => Mavi,
+        "Tedavi" or "Vadeli" or "Nakliye" => Turuncu,
         "Öldü" or "Ameliyat" or "İptal Edildi" => Kirmizi,
-        "Satıldı" => Gri,
-        "Kredi Kartı" => Mor,
+        "Satıldı" or "Diğer" => Gri,
+        "Kredi Kartı" or "İşçilik" or "Bakım / Malzeme" => Mor,
         _ => null
     };
 }

@@ -88,6 +88,10 @@ public class AnaForm : XtraForm
         MenuOgesi<SatisListeFormu>(pazar, "Satışlar", "Tamamlanan satışlar ve ciro", MenuIkon.Satis);
         MenuOgesi<MusteriListeFormu>(pazar, "Müşteriler", "Alıcı bilgileri", MenuIkon.Musteri);
 
+        var finans = MenuGrubu("FİNANS");
+        MenuOgesi<GiderListeFormu>(finans, "Giderler", "Yem, işçilik ve diğer masraflar", MenuIkon.Gider);
+        MenuOgesi<KarZararFormu>(finans, "Kâr / Zarar", "Dönemin gelir, gider ve net kârı", MenuIkon.KarZarar);
+
         var yz = MenuGrubu("YAPAY ZEKA");
         MenuOgesi<YapayZekaAsistanFormu>(yz, "Çiftlik Asistanı", "Çiftliğiniz hakkında soru sorun", MenuIkon.Asistan);
         var danisman = MenuOgesiOlustur(yz, "Sağlık Danışmanı", MenuIkon.Saglik);
