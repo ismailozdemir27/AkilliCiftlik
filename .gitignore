@@ -490,3 +490,6 @@ src/AkilliCiftlik.UI/appsettings.json
 *.db
 *.db-shm
 *.db-wal
+
+# Kurulum programı çıktısı
+kurulum/cikti/
